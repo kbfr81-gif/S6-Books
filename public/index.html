@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="color-scheme" content="light">
+<title>S6-Books | الدفاتر الكشفية</title>
+<meta name="description" content="S6-Books — دفتر كشفي لكل مرحلة، بواجهة رمادية وبيضاء وألوان خاصة بكل دفتر.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{color-scheme:light;--bg:#f6fbf5;--paper:#fff;--text:#213d2c;--muted:#617469;--border:#d8ead7;--green:#207745;--mint:#c8eec5;--mint2:#edf8eb;--shadow:0 17px 48px rgba(40,89,48,.07);--radius:22px}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{color-scheme:light;background:linear-gradient(165deg,#f0faef 0%,#f9fdfa 39%,#fff 100%);margin:0;min-height:100vh;color:var(--text);font-family:Cairo,Tahoma,Arial,sans-serif}
+body,button,input,select{font-family:Cairo,Tahoma,Arial,sans-serif}
+button{cursor:pointer} button:disabled{cursor:default}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #69bd68;outline-offset:3px}
+.container{width:min(1100px,calc(100% - 34px));margin-inline:auto}
+header{position:sticky;z-index:30;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;line-height:1.1}
+.brand-mark{width:43px;height:43px;border-radius:14px;background:#e6f6e2;border:1px solid #cae9c8;color:var(--green);display:grid;place-items:center;font-size:27px}
+.brand b{font-size:21px;letter-spacing:-.4px;direction:ltr;display:block}.brand small{display:block;font-size:11px;color:var(--muted);padding-top:7px}
+.nav-links{display:flex;align-items:center;gap:5px}.nav-links a{padding:9px 17px;border-radius:30px;font-weight:800;font-size:13px}
+.nav-links a:hover,.nav-links a.active{background:var(--mint2);color:var(--green)}
+.section{padding:76px 0}.hidden{display:none!important}
+.hero{text-align:center;position:relative;overflow:hidden;padding:91px 0 72px}
+.hero::before{content:'⚜';position:absolute;left:50%;top:4px;transform:translateX(-50%);font-family:serif;font-size:290px;color:rgba(106,184,111,.075);pointer-events:none;line-height:1}
+.hero>*{position:relative}.eyebrow{color:var(--green);font-size:12px;letter-spacing:1.7px;font-weight:900}
+h1,h2,h3,p{margin-top:0}.hero h1{direction:ltr;display:inline-block;font-size:clamp(53px,9vw,102px);letter-spacing:-3px;line-height:1.23;margin:17px 0 5px;color:#26673d}
+.hero h2{font-size:clamp(21px,3.5vw,30px);margin-bottom:13px;color:#3a8953}
+.hero p{max-width:620px;color:var(--muted);line-height:2.05;margin:0 auto 27px;font-size:16px}
+.btn{background:#b7e9b1;border:1px solid #8dd28d;color:#1d5f33;font-weight:900;padding:11px 22px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s}
+.btn:hover{background:#a3df9d;transform:translateY(-1px)}.btn.ghost{background:#fff;border-color:#cee5ca}.btn.ghost:hover{background:var(--mint2)}
+.metrics{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}.metrics span{background:rgba(255,255,255,.93);border:1px solid var(--border);border-radius:30px;padding:8px 17px;font-weight:700;font-size:12px;color:#50785c}
+.section-top{text-align:center;margin-bottom:33px}.section-top .mini{font-weight:900;color:var(--green);font-size:13px}.section-top h2{font-size:clamp(27px,5vw,42px);margin:3px 0 7px}.section-top p{color:var(--muted);line-height:1.9}
+.books-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.book-card{min-width:0;position:relative;overflow:hidden;border-radius:25px;border:1px solid var(--border);padding:27px 24px 25px;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start;text-align:right;min-height:365px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.book-card:hover{transform:translateY(-5px);box-shadow:0 25px 47px #2c603118}
+.book-card.green{background:linear-gradient(160deg,#eaf8e8 0%,white 62%);border-color:#b6deb3}.book-card.red{background:linear-gradient(160deg,#fdf1f0 0%,white 62%);border-color:#ecd2cd}.book-card.yellow{background:linear-gradient(160deg,#fff9df 0%,white 62%);border-color:#efe1a9}
+.book-art{align-self:center;height:158px;display:flex;align-items:center;justify-content:center;position:relative;width:100%;margin-bottom:6px}
+.book-object{width:102px;height:136px;border-radius:7px 13px 13px 7px;transform:rotate(-8deg);box-shadow:-12px 14px 0 -6px #ddd8ca,2px 18px 25px #1c3b2326;position:relative;display:flex;justify-content:center;align-items:center;font-size:45px}
+.book-object::before{content:'';position:absolute;right:10px;top:0;bottom:0;width:3px;background:#ffffff55}
+.green .book-object{background:linear-gradient(130deg,#408b54,#1c6138);color:#edffe9}.red .book-object{background:linear-gradient(130deg,#c96565,#963c3c);color:#fff2e7}.yellow .book-object{background:linear-gradient(130deg,#e9c95a,#d7a62c);color:#fffbe6}
+.pill{font-size:11px;border-radius:99px;padding:5px 11px;background:#edf8ea;color:#266c3e;font-weight:800}
+.red .pill{background:#fff1ef;color:#974a48}.yellow .pill{background:#fff5d5;color:#8b7115}
+.book-card h3{font-size:23px;margin:14px 0 5px}.book-card p{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:20px}
+.card-bottom{margin-top:auto;font-size:13px;font-weight:900;color:#1c7041}.red .card-bottom{color:#a44c4b}.yellow .card-bottom{color:#886c20}
+.view{padding:42px 0 77px;min-height:72vh}.crumb{border:1px solid var(--border);background:#fff;color:var(--green);padding:9px 16px;border-radius:10px;display:inline-flex;gap:8px;align-items:center;font-weight:800;font-size:13px}
+.view-heading{margin:26px 0 26px;padding:30px;background:linear-gradient(135deg,#e9f8e6,#fff);border:1px solid #cfe8cb;border-radius:23px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.view-heading h1{font-size:clamp(29px,4vw,42px);margin:4px 0}.view-heading p{margin:0;color:var(--muted);line-height:1.8}.view-heading .large-icon{font-size:54px;flex-shrink:0}
+.view-heading.red-heading{background:linear-gradient(135deg,#fff0ef,#fff);border-color:#f0d9d5}.view-heading.yellow-heading{background:linear-gradient(135deg,#fff9df,#fff);border-color:#eee1b7}
+.rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.rank-card{border:1px solid #d1e8cf;background:linear-gradient(140deg,#fff,#f3fbf1);border-radius:19px;padding:25px 19px;text-align:center;min-height:197px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.2s}
+.rank-card:hover{transform:translateY(-4px);border-color:#80c781;box-shadow:var(--shadow)}.rank-card .emoji{font-size:37px}.rank-card h3{font-size:20px;margin:10px 0 6px}.rank-card p{font-size:12px;color:var(--muted);margin-bottom:10px}.rank-card span:last-child{font-weight:800;color:var(--green);font-size:13px}
+.panel{border:1px solid var(--border);background:#fff;border-radius:20px;padding:26px;margin-top:22px;box-shadow:0 6px 24px #2e6b2a09}.panel h3{font-size:20px;margin:0 0 9px}.panel p{color:var(--muted);line-height:1.85}
+.progress-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:900}.track{height:12px;margin-top:15px;background:#e5f2e2;border-radius:30px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#60b86c,#bceeb3);transition:width .2s}
+.note{background:#f2faf0;border:1px solid #d4e9d0;border-radius:14px;padding:16px 19px;color:#506b55;font-size:13px;line-height:2;margin:22px 0}
+.controls{display:flex;align-items:center;gap:11px;flex-wrap:wrap;justify-content:center;margin:19px 0}
+select,input[type=text],input[type=search]{background:white;color:var(--text);border:1px solid #cbdcc8;border-radius:10px;padding:11px 13px;min-width:0}
+.controls select{min-width:120px}.page-image{display:block;max-width:100%;max-height:960px;margin:18px auto;background:#fff;border:1px solid #d7e6d2;border-radius:8px;object-fit:contain}.img-status{text-align:center;font-size:13px;color:var(--muted)}
+.task-tools{display:flex;gap:10px;margin:12px 0}.task-tools input{flex:1}.tasks{display:grid;gap:11px}.task{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #d5e6d1;border-radius:12px;padding:12px 15px;line-height:1.75}.task input[type=checkbox]{margin-top:9px;width:18px;height:18px;accent-color:#4aa95d}.task .task-text{flex:1;overflow-wrap:anywhere}.task.done .task-text{text-decoration:line-through;opacity:.6}.task button{background:none;border:0;font-size:22px;color:#a2776f;line-height:1.3}
+.small{font-size:12px;color:var(--muted)}
+.empty{border:1px dashed #c6dcc3;background:#f8fcf8;border-radius:17px;padding:44px 23px;text-align:center;margin:25px 0}.empty .empty-emoji{font-size:47px;margin-bottom:10px}.empty h3{font-size:21px;margin-bottom:8px}.empty p{line-height:2;max-width:590px;margin:0 auto;color:var(--muted)}
+.red-topline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.red-topline p{margin:0}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 12px}.filters input{flex:1;min-width:180px}
+.red-table-wrap{border:1px solid #e2e7dc;border-radius:16px;overflow-x:auto;background:#fff}
+table{border-collapse:collapse;text-align:right;width:100%;min-width:680px}th{background:#f1f9f0;color:#2d6440;font-size:13px;font-weight:900}th,td{padding:14px 15px;border-bottom:1px solid #e6ece3;vertical-align:top}td{font-size:13px;line-height:1.8}tr:last-child td{border-bottom:0}.red-table-wrap tr:hover td{background:#fbfef9}
+.number-cell{white-space:nowrap;font-weight:900;color:#2e6240}.weight-cell{font-weight:800}.required-icon{display:inline-flex;align-items:center;justify-content:center;font-size:29px;width:35px;height:35px;border-radius:10px;background:#edf8ed;color:#23693b;font-family:serif;line-height:1}
+.col-icon{text-align:center}.col-icon span{color:#708273}.details-text{font-size:12px;color:#64756b;margin-top:5px}.page-tag{font-size:10px;color:#7e8b80;margin-top:3px}.empty-table{text-align:center;padding:30px!important;color:var(--muted)}
+.count-box{font-weight:800;border:1px solid #cfe7cd;border-radius:99px;background:#f4fbf3;padding:6px 12px;color:#27683a;font-size:12px}
+footer{padding:34px 15px;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:13px;background:#fff}
+@media(max-width:800px){.books-grid{gap:14px}.book-card{padding:22px 17px}.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.nav{min-height:66px}.brand b{font-size:18px}.nav-links a{padding:8px 9px;font-size:12px}.brand-mark{width:36px;height:36px;font-size:24px}.books-grid{grid-template-columns:1fr}.book-card{min-height:0;display:grid;grid-template-columns:115px 1fr;column-gap:17px;align-items:center}.book-art{grid-column:1;grid-row:1/5;height:145px}.book-object{width:83px;height:113px;font-size:35px}.book-card .pill,.book-card h3,.book-card p,.book-card .card-bottom{grid-column:2}.book-card h3{margin:7px 0 0}.book-card p{margin:2px 0}.book-card .card-bottom{margin-top:5px}.view-heading{padding:23px}.section{padding:55px 0}.hero{padding:67px 0 53px}.hero::before{font-size:230px}.panel{padding:19px}.task-tools{flex-wrap:wrap}.task-tools input{flex-basis:100%}}
+@media(max-width:420px){.container{width:min(100% - 22px,1100px)}.brand small{font-size:9px}.nav-links{gap:0}.nav-links a{font-size:11px;padding:7px 8px}.rank-grid{grid-template-columns:1fr}.view-heading .large-icon{font-size:42px}.view-heading{align-items:flex-start}.view-heading h1{font-size:28px}}
+
+/* S6-Books red reference data and light-only layout */
+.red-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.red-stat{background:white;border:1px solid #e4e8de;border-radius:15px;text-align:center;padding:18px 10px}
+.red-stat strong{display:block;color:#297247;font-size:29px;line-height:1.2;font-weight:900}
+.red-stat span{display:block;color:#66776a;font-size:12px;font-weight:800;margin-top:7px}
+.red-progress-panel{margin-top:15px}
+.filters select{max-width:100%;flex:0 1 auto}
+.red-table-wrap{max-height:78vh;overflow:auto;scrollbar-color:#a8d7a8 #eff8ef}
+.red-table-wrap th{position:sticky;top:0;z-index:5;background:#e7f7e5;white-space:nowrap}
+.red-table-wrap td{vertical-align:middle}
+.section-tr{position:relative}
+.section-tr td{background:#eaf5e8!important;color:#1e5934;font-weight:900;border-top:2px solid #b8d6b5;border-bottom:1px solid #cbdcc7;padding:12px 15px}
+.section-part{display:inline-block;margin-right:15px;font-size:12px;color:#57765d;font-weight:700}
+.requirement-text{white-space:normal;line-height:1.85;max-width:650px}
+.red-table-wrap .number-cell{text-align:center;font-size:18px;min-width:85px}
+.red-table-wrap .weight-cell{text-align:center;font-size:17px;min-width:70px}
+.red-table-wrap .col-icon{min-width:90px}
+.red-table-wrap .col-icon input[type=checkbox]{width:19px;height:19px;accent-color:#3a9452;cursor:pointer}
+.red-table-wrap .completed .requirement-text{opacity:.55;text-decoration:line-through;text-decoration-color:#88b891}
+.red-legend{line-height:1.9}
+.mandatory-note{display:block;color:#54765d;font-weight:800;font-size:10px;margin-top:2px}
+.not-required{color:#a1aaa0}
+@media(max-width:680px){.red-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.red-table-wrap{max-height:72vh}.filters input{flex-basis:100%}.filters select{flex:1 1 44%}.section-part{display:block;margin:4px 0 0}}
+
+body.account-sync-loading #red-table-body input,body.account-sync-loading #green-tasks input,body.account-sync-loading #green-add-task{pointer-events:none;opacity:.5}
+/* Account pages — always light mode */
+.nav-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.nav-actions .account-link{border-radius:100px;display:inline-flex;gap:8px;align-items:center;padding:9px 16px;background:#eaf8e7;color:#216b3d;border:1px solid #bfe4bb;font-weight:900;font-size:12px}
+.nav-actions .account-link:hover{background:#d9f2d7}
+.account-shell{max-width:540px;margin:34px auto 78px}
+.account-head{text-align:center;margin:0 0 25px}
+.account-head .account-avatar{width:77px;height:77px;display:grid;place-items:center;margin:0 auto 12px;border-radius:25px;background:#e2f6de;border:1px solid #b2dcb1;font-size:39px;color:#247844}
+.account-head h1{font-size:34px;margin:3px 0 4px}.account-head p{color:var(--muted);font-size:14px;line-height:1.8}
+.account-card{border-radius:23px;padding:29px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#eff8ec;border-radius:13px;margin-bottom:24px}
+.account-tabs button{border:0;border-radius:10px;background:transparent;color:#597662;font-size:14px;font-weight:900;padding:11px 8px}
+.account-tabs button.selected{background:#fff;color:#227443;box-shadow:0 2px 9px rgba(33,91,39,.10)}
+.account-card label{font-size:13px;color:#335b3c;font-weight:900;display:block;margin:16px 0 7px}
+.account-card input[type=email],.account-card input[type=password]{width:100%;border:1px solid #c6dfc5;padding:13px 15px;border-radius:11px;background:#fff;color:var(--text);font:inherit;font-size:15px;direction:ltr;text-align:left}
+.account-card input:focus{outline:2px solid #9cda96;outline-offset:1px}
+.account-submit{width:100%;margin-top:25px;font-size:15px;padding:14px 15px}
+.account-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.account-help{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:17px 0 0;font-size:12px;color:var(--muted)}
+.account-help button{border:0;background:transparent;text-decoration:underline;color:#277b47;font:inherit;cursor:pointer}
+.account-status{border-radius:12px;padding:12px 15px;background:#edf8eb;border:1px solid #cde6c8;color:#2d6842;font-size:13px;line-height:1.75;margin:14px 0}
+.account-status.error{background:#fff4f1;color:#87372e;border-color:#e6b4ab}
+.account-notice{line-height:1.9;color:#597463;font-size:12px;margin:19px 0 0;text-align:center}
+.account-email{direction:ltr;text-align:center;overflow-wrap:anywhere;background:#f3faf2;border:1px solid #d4e8d0;border-radius:12px;padding:11px;font-weight:800;font-size:15px}
+.account-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.account-actions .btn{flex:1}
+#auth-user-panel .account-note{line-height:1.85;color:var(--muted);font-size:13px}
+#auth-setup-banner{background:#fff9e7;border:1px solid #eddfb3;border-radius:13px;color:#78602c;padding:14px;font-size:13px;line-height:1.8;margin-bottom:22px}
+#auth-save-status{display:block;min-height:24px;font-size:12px;margin-top:13px;color:var(--muted)}
+#auth-import{display:none;margin-top:15px;width:100%;background:#fff}
+.auth-hide{display:none!important}
+@media(max-width:700px){.nav{flex-wrap:wrap;gap:6px;padding:9px 0}.nav-links{order:3;width:100%;justify-content:center}.nav-actions{margin-right:auto}.account-card{padding:19px}.account-shell{margin-top:15px}.nav-actions .account-link{padding:9px 12px}}
+
+/* 2026 S6-Books theme system: neutral outside, three book colours inside. */
+:root {color-scheme:light}
+body{
+ --bg:#f5f6f8; --paper:#ffffff; --text:#252b32; --muted:#68717b;
+ --border:#dfe3e8; --green:#4b5563; --mint:#e4e7eb; --mint2:#f0f1f3;
+ --accent:#475467; --accent-ink:#252e3d; --accent-soft:#f0f2f5;
+ --accent-border:#d6dbe2; --accent-grad:#e9ebef;
+ --page-bg:linear-gradient(155deg,#f2f3f5,#fbfbfc 48%,#ffffff);
+ --shadow:0 14px 38px rgba(30,38,54,.065);
+ background:var(--page-bg); color:var(--text);
+ transition:background-color .18s,color .18s;
+}
+body[data-book="green"]{
+ --bg:#f5fbf4; --text:#1c3425; --muted:#5d7766; --border:#cde5cf;
+ --green:#237547; --mint:#c7eac7; --mint2:#e9f7e9;
+ --accent:#227743; --accent-ink:#18532e; --accent-soft:#e8f7e9;
+ --accent-border:#bbdfbf; --accent-grad:#d9f0da;
+ --page-bg:linear-gradient(155deg,#eff9ee,#fafdf9 53%,#fff);
+}
+body[data-book="red"]{
+ --bg:#fff7f7; --text:#3e2328; --muted:#85646b; --border:#f0d7db;
+ --green:#a43545; --mint:#efc9ce; --mint2:#fff0f2;
+ --accent:#9f3342; --accent-ink:#812734; --accent-soft:#fff0f2;
+ --accent-border:#ebc6cb; --accent-grad:#ffe4e7;
+ --page-bg:linear-gradient(155deg,#fff1f2,#fffafb 53%,#fff);
+}
+body[data-book="yellow"]{
+ --bg:#fffdf4; --text:#453717; --muted:#86764e; --border:#eddfaf;
+ --green:#947112; --mint:#f5dfa2; --mint2:#fff5ce;
+ --accent:#8f6c00; --accent-ink:#6c5200; --accent-soft:#fff5d2;
+ --accent-border:#e8d58e; --accent-grad:#f9eab8;
+ --page-bg:linear-gradient(155deg,#fff8d7,#fffdf3 53%,#fff);
+}
+header{background:rgba(255,255,255,.95);border-color:var(--border)}
+body[data-book="green"] header{background:rgba(249,255,249,.95)}
+body[data-book="red"] header{background:rgba(255,249,249,.95)}
+body[data-book="yellow"] header{background:rgba(255,253,242,.95)}
+.brand-mark{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
+.brand small{color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
+.nav-actions .account-link{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-border)}
+.nav-actions .account-link:hover{background:var(--accent-grad)}
+.hero::before{color:rgba(58,64,75,.06)}
+.hero h1{color:#343b45} .hero h2{color:#56616e} .eyebrow{color:var(--accent)}
+.hero p,.section-top p{color:var(--muted)}
+.btn{background:var(--accent-grad);color:var(--accent-ink);border-color:var(--accent-border)}
+.btn:hover{background:var(--mint)}
+.btn.ghost{background:#fff;border-color:var(--accent-border);color:var(--accent-ink)}
+.btn.ghost:hover{background:var(--accent-soft)}
+:focus-visible{outline-color:var(--accent)}
+.metrics span{border-color:var(--border);color:#65707c}
+.section-top .mini{color:#626e7d}
+.book-card{border-color:#e4e6e9;box-shadow:var(--shadow)}
+.book-card:hover{box-shadow:0 24px 48px rgba(30,38,54,.115)}
+.book-card.green{background:linear-gradient(150deg,#e9f8e9,#fff 62%);border-color:#bee0c2}
+.book-card.red{background:linear-gradient(150deg,#fff0f1,#fff 62%);border-color:#f0ced3}
+.book-card.yellow{background:linear-gradient(150deg,#fff7d7,#fff 62%);border-color:#efdfac}
+.book-card.green .pill{background:#e4f5e3;color:#226943}
+.book-card.red .pill{background:#fff0f2;color:#92323c}
+.book-card.yellow .pill{background:#fff4ce;color:#826100}
+.crumb{background:#fff;color:var(--accent);border-color:var(--accent-border)}
+.view-heading,.view-heading.red-heading,.view-heading.yellow-heading{background:linear-gradient(122deg,var(--accent-soft),#fff);border-color:var(--accent-border)}
+.view-heading h1,.view-heading .eyebrow{color:var(--accent-ink)}
+.view-heading p{color:var(--muted)}
+.rank-card{background:linear-gradient(150deg,#fff,var(--accent-soft));border-color:var(--accent-border);color:var(--text)}
+.rank-card:hover{border-color:var(--accent)}
+.rank-card span:last-child{color:var(--accent)}
+.panel{border-color:var(--border);background:#fff}
+.panel h3{color:var(--accent-ink)}
+.progress-meta{color:var(--accent-ink)}
+.track{background:var(--accent-soft)} .fill{background:linear-gradient(90deg,var(--accent),var(--mint))}
+.note{background:var(--accent-soft);border-color:var(--accent-border);color:var(--muted)}
+.empty{background:#fff;border-color:var(--accent-border)}
+.empty h3{color:var(--accent-ink)}
+select,input[type=text],input[type=search],.account-card input[type=email],.account-card input[type=password]{border-color:var(--accent-border);background:#fff;color:var(--text)}
+.account-card input:focus{outline-color:var(--accent)}
+.task{border-color:var(--accent-border)}
+.task input[type=checkbox]{accent-color:var(--accent)}
+.red-stat{background:#fff;border-color:var(--border)}
+.red-stat strong{color:var(--accent)}
+.red-stat span{color:var(--muted)}
+.red-table-wrap{border-color:var(--accent-border);scrollbar-color:var(--mint) var(--accent-soft)}
+.red-table-wrap th{background:var(--accent-soft);color:var(--accent-ink)}
+.red-table-wrap tr:hover td{background:#fff8f9}
+.red-table-wrap .section-tr td{background:#fff0f2!important;color:#792a38;border-top-color:#e6c2c7;border-bottom-color:#edcbd0}
+.red-table-wrap .section-part{color:#835c62}
+.red-table-wrap .number-cell{color:var(--accent)}
+.red-table-wrap .col-icon input[type=checkbox]{accent-color:var(--accent)}
+.required-icon{background:#fff0f2;color:var(--accent-ink)}
+.count-box{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
+.mandatory-note{color:var(--accent)}
+.account-head .account-avatar{background:#eceef1;color:#394450;border-color:#d7dce2}
+.account-head h1{color:#2e3540}
+.account-tabs{background:#eff1f4}
+.account-tabs button{color:#727b89}
+.account-tabs button.selected{color:#303b4d}
+.account-card label{color:#414b58}
+.account-help button{color:#42546d}
+.account-notice{color:#6b7380}
+.account-email{background:#f5f6f8;border-color:#e0e4ea}
+.account-status{background:#f4f5f7;border-color:#e0e4ea;color:#465363}
+#auth-setup-banner{background:#fff9e8;color:#725a20;border-color:#f0dfb1}
+#auth-setup-banner a{color:#473b17;text-decoration:underline;font-weight:800}
+footer{background:#fff;border-color:var(--border)}
+@media (prefers-color-scheme:dark){body,html{color-scheme:light!important}}
+
+.backup-panel{margin-top:20px;border:1px solid #dfe3e9;background:#f8f9fb;border-radius:16px;padding:17px;text-align:right}
+.backup-panel h3{font-size:16px;color:#283443;margin:0 0 7px}
+.backup-panel .account-actions{justify-content:flex-start;flex-wrap:wrap}
+.backup-panel .small{margin:4px 0 10px}
+
+/* Yellow notebook: stage-based, readable text requirements. */
+.yellow-intro{margin:18px 0 23px;}
+.yellow-intro h3{color:var(--accent-ink);margin-top:0}
+.yellow-intro p{line-height:1.9;margin-bottom:15px}
+.yellow-tasks{display:grid;gap:12px}
+.yellow-task{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:start;gap:14px;border:1px solid var(--accent-border);border-radius:13px;padding:15px;background:#fff}
+.yellow-task.is-done{background:#fffef6;opacity:.8}
+.yellow-task .yellow-no{background:var(--accent-soft);color:var(--accent-ink);font-weight:900;text-align:center;border-radius:10px;padding:9px 3px}
+.yellow-task p{margin:1px 0 9px;line-height:1.9;color:var(--text);font-weight:650}
+.yellow-task .source-page{color:var(--muted);font-size:12px}
+.yellow-task input{width:20px;height:20px;accent-color:var(--accent);margin-top:7px}
+.badge-panel{margin-top:22px}.badge-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.badge-name{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--accent-ink);border-radius:90px;padding:8px 12px;font-weight:750;font-size:13px}
+.badge-name small{font-size:10px;color:var(--muted)}
+@media(max-width:650px){.yellow-task{grid-template-columns:35px minmax(0,1fr) 23px;gap:8px;padding:11px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="container nav" aria-label="القائمة الرئيسية">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">⚜</span><span><b>S6-Books</b><small>الدفاتر والمطالب الكشفية</small></span></a>
+    <div class="nav-links"><a id="nav-home" href="#home">الرئيسية</a><a id="nav-books" href="#books">الدفاتر</a></div><div class="nav-actions"><a id="account-nav" class="account-link" href="#login">♙ تسجيل الدخول</a></div>
+  </nav>
+</header>
+<main>
+  <section id="home-view" class="view-container">
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">⚜ S6 BOY SCOUTS · SCOUT NOTEBOOKS</div>
+        <h1>S6-Books</h1>
+        <h2>ثلاثة دفاتر، رحلة كشفية واحدة</h2>
+        <p>اختر دفترَك من الصفحة الرئيسية. لكل دفتر لونه الخاص، ويمكنك البحث في المطالب ومتابعة إنجازك.</p>
+        <a href="#books" class="btn">اختر دفترك <span aria-hidden="true">←</span></a>
+        <div class="metrics"><span>📗 الدفتر الأخضر</span><span>📕 الدفتر الأحمر</span><span>📒 الدفتر الأصفر</span></div>
+      </div>
+    </section>
+    <section class="section container" id="books">
+      <div class="section-top"><div class="mini">✦ الدفاتر الكشفية ✦</div><h2>أي دفتر تريد فتحه؟</h2><p>اضغط على أي دفتر لعرض صفحته.</p></div>
+      <div class="books-grid">
+        <a href="#red" class="book-card red">
+          <div class="book-art"><div class="book-object" aria-hidden="true">⚜</div></div>
+          <span class="pill">متاح الآن · ٢٣٨ مطلب</span><h3>الدفتر الأحمر</h3><p>٢٣٨ مطلباً مكتوباً من الصفحات ٨–٢٩ مع التثقيل وعلامة الإجباري، بواجهة حمراء وبيضاء.</p><span class="card-bottom">فتح الدفتر الأحمر ←</span>
+        </a>
+        <a href="#green" class="book-card green">
+          <div class="book-art"><div class="book-object" aria-hidden="true">⚜</div></div>
+          <span class="pill">متاح الآن</span><h3>الدفتر الأخضر</h3><p>الرتب الكشفية ومتابعة إنجازك، بواجهة خضراء وبيضاء.</p><span class="card-bottom">فتح الدفتر الأخضر ←</span>
+        </a>
+        <a href="#yellow" class="book-card yellow">
+          <div class="book-art"><div class="book-object" aria-hidden="true">⚜</div></div>
+          <span class="pill available">متاح الآن</span><h3>الدفتر الأصفر</h3><p>خمس مراحل كشفية بأسمائها الأصلية، و١٠٢ مطلب مكتوب.</p><span class="card-bottom">عرض مراحل الدفتر الأصفر ←</span>
+        </a>
+      </div>
+    </section>
+  </section>
+  <section id="green-view" class="view container hidden">
+    <a class="crumb" href="#books">→ العودة إلى الدفاتر</a>
+    <div class="view-heading"><div><div class="eyebrow">GREEN NOTEBOOK · الدفتر الأخضر</div><h1>الدفتر الأخضر</h1><p>اختر رتبتك لعرض الصفحات المرجعية وإدارة إنجازك.</p></div><div class="large-icon" aria-hidden="true">📗</div></div>
+    <div class="rank-grid" id="rank-grid"></div>
+    <div class="note">الصور المرجعية الـ١٧ مأخوذة من الموقع الأصلي وتحتاج إلى الإنترنت لعرضها. لم يتم التأكد من توزيع الصفحات على الرتب، لذلك لم نضع توزيعاً غير موثّق.</div>
+  </section>
+  <section id="green-rank-view" class="view container hidden">
+    <a class="crumb" href="#green">→ جميع الرتب</a>
+    <div class="view-heading"><div><div class="eyebrow" id="rank-number"></div><h1 id="rank-name"></h1><p>الصور الأصلية للمطالب مع متابعة الإضافات الشخصية.</p></div><div class="large-icon" id="rank-emoji" aria-hidden="true">⚜</div></div>
+    <div class="panel"><div class="progress-meta"><span>متابعة مطالبك الشخصية</span><span id="green-progress">٠ / ٠</span></div><div class="track"><div class="fill" id="green-progress-fill"></div></div></div>
+    <div class="panel">
+      <h3>📗 صور صفحات الدفتر الأخضر</h3><p>تصفّح الصور الأصلية المتاحة من الموقع السابق.</p>
+      <div class="controls"><button class="btn ghost" id="green-prev" type="button">→ السابقة</button><label for="green-page">الصفحة</label><select id="green-page"></select><button class="btn ghost" id="green-next" type="button">التالية ←</button></div>
+      <img class="page-image" id="green-page-image" alt="صفحة من الدفتر الأخضر" loading="lazy" referrerpolicy="no-referrer">
+      <p class="img-status" id="green-page-status" aria-live="polite"></p>
+      <p style="text-align:center"><a class="btn ghost" id="green-page-link" href="#green" target="_blank" rel="noopener noreferrer">فتح الصورة الأصلية ↗</a></p>
+    </div>
+    <div class="panel"><h3>مطالب شخصية (اختياري)</h3><p>هذه الإضافات منفصلة عن مطالب الدفتر الأصلي.</p><div class="task-tools"><input type="text" id="green-task-input" placeholder="أضف مطلباً شخصياً..." maxlength="300"><button class="btn" id="green-add-task" type="button">+ إضافة</button></div><div class="tasks" id="green-tasks"></div><p class="small" style="margin-top:13px">تُحفظ العلامات محلياً للزائر أو في حسابك السحابي عند تفعيل المزامنة.</p></div>
+  </section>
+  <section id="red-view" class="view container hidden">
+    <a class="crumb" href="#books">→ العودة إلى الدفاتر</a>
+    <div class="view-heading red-heading"><div><div class="eyebrow">RED NOTEBOOK · الدفتر الأحمر</div><h1>الدفتر الأحمر</h1><p>مطالب الجوالة والرائدات — نصوص الصفحات ٨ إلى ٢٩ من المرجع الأصلي مكتوبة بدلاً من الصور، وبالأرقام والتثقيل كما وردت.</p></div><div class="large-icon" aria-hidden="true">📕</div></div>
+    <div class="red-stats" aria-label="إحصاءات الدفتر الأحمر">
+      <div class="red-stat"><strong>٢٣٨</strong><span>المطالب</span></div>
+      <div class="red-stat"><strong>٧</strong><span>الملاحق</span></div>
+      <div class="red-stat"><strong>٨</strong><span>مطالب إجباري ⚜</span></div>
+      <div class="red-stat"><strong>٢٢</strong><span>صفحة مفرغة نصياً</span></div>
+    </div>
+    <div class="panel red-progress-panel">
+      <div class="progress-meta"><span>إنجاز المطالب في الدفتر الأحمر</span><span id="red-progress">٠ / ٢٣٨</span></div>
+      <div class="track"><div class="fill" id="red-progress-fill"></div></div>
+      <p class="small" style="margin:10px 0 0">للزائر: يتم حفظ الإنجاز على هذا الجهاز. للحساب السحابي المفعّل: تتم مزامنته عبر Netlify على أجهزتك.</p>
+    </div>
+    <div class="panel">
+      <div class="red-topline"><div><h3>مطالب الدفتر الأحمر مكتوبة بالكامل</h3><p>جميع المطالب الـ٢٣٨ مكتوبة كنص قابل للقراءة والبحث والنسخ، مع رقم المطلب والتثقيل وعلامة الإجباري ورقم صفحة المرجع.</p></div><span class="count-box" id="red-count">٢٣٨ مطلب</span></div>
+      <div class="filters">
+        <input type="search" id="red-search" placeholder="ابحث بالنص أو رقم المطلب..." aria-label="بحث في مطالب الدفتر الأحمر">
+        <select id="red-group" aria-label="اختر الملحق"><option value="all">جميع الملاحق</option></select>
+        <select id="red-part" aria-label="اختر التخصص" hidden><option value="all">جميع التخصصات</option></select>
+        <select id="red-filter" aria-label="تصفية المطالب"><option value="all">إجباري وغير إجباري</option><option value="required">المطالب الإجبارية ⚜</option><option value="optional">غير إجباري</option><option value="done">المطالب المُنجزة</option><option value="todo">مطالب لم تُنجز</option></select>
+      </div>
+      <div class="red-table-wrap"><table><thead><tr><th scope="col">رقم المطلب</th><th scope="col">المطلب</th><th scope="col">التثقيل</th><th scope="col" class="col-icon">إجباري</th><th scope="col" class="col-icon">أنجزته</th></tr></thead><tbody id="red-table-body"></tbody></table></div>
+      <p class="small red-legend" style="margin-top:15px">⚜ علامة الكشفية تظهر بجانب المطلب الإجباري فقط، كما في الجدول الأصلي. كلمة «بحري» موضّحة عند بعض المطالب الإجبارية. رقم الصفحة مكتوب للاستدلال على موضع المطلب في الملف الأصلي.</p>
+      <p class="small red-legend" style="margin-top:7px">ملاحظة: بعض مطالب الدفتر تتناول أنشطة متقدمة أو خطرة، وهي معلومات مرجعية وليست تعليمات بتنفيذها؛ التزم بإشراف القادة والقواعد المعتمدة.</p>
+    </div>
+  </section>
+  <section id="yellow-view" class="view container hidden">
+    <a class="crumb" href="#books">→ العودة إلى الدفاتر</a>
+    <div class="view-heading yellow-heading"><div><div class="eyebrow">YELLOW NOTEBOOK · الدفتر الأصفر</div><h1>الدفتر الأصفر</h1><p>مراحل الدفتر الأصفر ومطالبه — حسب الأسماء الواردة في نسخته الأصلية فقط.</p></div><div class="large-icon" aria-hidden="true">📒</div></div>
+    <div class="panel yellow-intro"><h3>⚜ دفتر الزهرات والجراميز</h3><p class="small">المراحل والمطالب من كتاب جمعية الكشاف اللبناني — مفوضية الجنوب، فوج صيدا الخامس. اختر مرحلة لعرض المطالب المكتوبة وأرقامها، واحفظ إنجازك بالضغط على المربع.</p><div class="progress-meta"><span>مجموع المطالب المكتوبة</span><span id="yellow-progress-summary">٠ / ١٠٢</span></div><div class="track"><div class="fill" id="yellow-progress-fill"></div></div></div><div class="rank-grid" id="yellow-rank-grid" aria-label="مراحل الدفتر الأصفر"></div>
+  </section>
+
+  <section id="yellow-stage-view" class="view container hidden">
+    <a class="crumb" href="#yellow">→ جميع مراحل الدفتر الأصفر</a>
+    <div class="view-heading yellow-heading"><div><div class="eyebrow" id="yellow-stage-index">المرحلة</div><h1 id="yellow-stage-title">مرحلة المرشح</h1><p>مطالب المرحلة مكتوبة مع رقمها ورقم الصفحة في الدفتر الأصلي.</p></div><div class="large-icon" id="yellow-stage-icon" aria-hidden="true">🌼</div></div>
+    <div class="panel"><div class="progress-meta"><span>إنجاز المرحلة</span><span id="yellow-stage-progress">٠ / ٠</span></div><div class="track"><div class="fill" id="yellow-stage-progress-fill"></div></div></div>
+    <div class="panel"><div id="yellow-tasks" class="yellow-tasks"></div><p class="small">يُحفظ التقدم على هذا الجهاز، أو في حسابك عند تفعيل المزامنة السحابية.</p></div>
+  </section>
+
+  <section id="auth-view" class="view container hidden" aria-label="الحساب والتسجيل">
+    <a class="crumb" href="#books">→ العودة إلى الدفاتر</a>
+    <div class="account-shell">
+      <div class="account-head"><div class="account-avatar" aria-hidden="true">⚜</div><h1>حساب الكشاف</h1><p>أنشئ حساباً أو سجّل الدخول لحفظ تقدمك بشكل خاص، ومتابعته من أجهزتك.</p></div>
+      <div class="account-card">
+        <div id="auth-setup-banner" role="status">يُفحص اتصال المزامنة عبر Netlify... يمكنك دائماً استعمال ملفك المحلي والنسخ الاحتياطية دون حساب.</div>
+        <div id="auth-guest-panel">
+          <div class="account-tabs" role="group" aria-label="نوع الدخول">
+            <button id="auth-tab-login" class="selected" type="button">تسجيل الدخول</button>
+            <button id="auth-tab-signup" type="button">إنشاء حساب</button>
+          </div>
+          <form id="auth-form" autocomplete="on">
+            <label for="auth-email">اسم الكشاف (اسم مستخدم فريد)</label>
+            <input id="auth-email" type="text" name="username" autocomplete="username" placeholder="مثلاً: scout-karim" required minlength="2" maxlength="50">
+            <label for="auth-password">كلمة المرور</label>
+            <input id="auth-password" type="password" name="password" autocomplete="current-password" placeholder="8 أحرف على الأقل" required minlength="8" maxlength="128">
+            <div id="auth-confirm-field" class="auth-hide"><label for="auth-confirm">تأكيد كلمة المرور</label><input id="auth-confirm" type="password" name="confirmPassword" autocomplete="new-password" minlength="8" maxlength="128" placeholder="أعد كتابة كلمة المرور"></div>
+            <button id="auth-submit" class="btn account-submit" type="submit">تسجيل الدخول</button>
+          </form>
+          <div class="account-help"><button id="auth-local" type="button">دخول محلي بالاسم فقط</button><a href="#books">متابعة دون حساب ←</a></div>
+          <p class="account-notice">المزامنة عبر Netlify لا تحتاج Firebase. التسجيل السحابي يحتاج اسم مستخدم وكلمة سر خاصة، بينما الدخول بالاسم فقط يعمل على هذا الجهاز دون مزامنة.</p>
+        </div>
+        <div id="auth-user-panel" class="auth-hide">
+          <p style="text-align:center;font-size:14px;font-weight:900;color:#267443">⚜ تم تسجيل الدخول</p>
+          <p id="auth-user-email" class="account-email"></p>
+          <p class="account-note" id="account-note">يمكنك متابعة إنجازك. المزامنة السحابية تعمل للحسابات المنشورة على Netlify.</p>
+          <span id="auth-save-status" role="status"></span>
+          <button id="auth-import" class="btn ghost" type="button">نسخ تقدّم الزائر من هذا الجهاز إلى حسابي</button>
+          <div class="account-actions"><a class="btn" href="#books">فتح الدفاتر ←</a><button id="auth-signout" class="btn ghost" type="button">تسجيل الخروج</button></div>
+        </div>
+        <div class="backup-panel">
+          <h3>📋 نقل الإنجاز بين الأجهزة بدون حساب سحابي</h3>
+          <p class="small">انسخ رمز التقدم من جهازك الأول ثم الصقه في جهازك الثاني. لا تتم المزامنة التلقائية بهذه الطريقة.</p>
+          <div class="account-actions"><button id="backup-export" class="btn ghost" type="button">نسخ رمز التقدم</button><button id="backup-import" class="btn ghost" type="button">استيراد الرمز</button></div>
+          <textarea id="backup-code" aria-label="رمز نقل الإنجاز" dir="ltr" rows="3" placeholder="الصق رمز التقدم هنا لاستيراده" style="width:100%;margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:12px;resize:vertical;background:#fff;color:#28313b"></textarea>
+        </div>
+        <p id="auth-message" role="status" aria-live="polite" class="account-status auth-hide"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>⚜ S6-Books · مجموعة الكشافة S6 · الدفاتر والمطالب الكشفية</footer>
+<script>
+'use strict';
+const ranks=[['كشف مرشح','🧭'],['كشاف مبتدئ','⚜️'],['كشاف ثاني','🏕️'],['كشاف أول','🌿'],['كشاف رائد','⭐'],['كشاف نسر','🦅']];
+const PAGE_COUNT=17;
+const greenImageBase='https://s6-bs-green.netlify.app/assets/notebook-';
+function imageURL(n){return greenImageBase+String(n).padStart(2,'0')+'.jpg'}
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getStored(key, fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
+function setStored(key,data){
+  if(accountUser){
+    if(accountUser.local){try{localStorage.setItem('s6-local-profile:'+accountUser.uid,JSON.stringify(window.s6GetProgress()))}catch{};return}
+    window.s6Cloud?.queueSave?.();return;
+  }
+  try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+}
+// Reuse the previous green notebook storage key, preserving existing browser progress.
+let greenState=getStored('s6-greenbook-local',{});
+let redDone=getStored('s6-books-red-progress',{});
+let accountUser=null;
+let accountReady=false;
+let authMode='login';
+let rankIndex=0, greenPage=1;
+// User-provided yellow.pdf: original stage names and requirements from PDF pages 4–13.
+const YELLOW_STAGES=[{"name":"مرحلة المرشح","emoji":"🧭","items":[{"id":"1-1","number":1,"name":"احضر أربعة اجتماعات ثم البس الفولار في دائرة الاستعراض.","page":4},{"id":"1-2","number":2,"name":"ما هي أسماء القادة في القطيع؟","page":4},{"id":"1-3","number":3,"name":"احفظ شعار الجراميز.","page":4},{"id":"1-4","number":4,"name":"تمكن من بعض المعلومات عن الغابة.","page":4},{"id":"1-5","number":5,"name":"تمكن من بعض المصطلحات في القطيع (الشرح، استعد).","page":4},{"id":"1-6","number":6,"name":"فسر ومارس لقائدك لعبتي الضفدعة والعربة.","page":4}]},{"name":"مرحلة القدم اللينة","emoji":"🐾","items":[{"id":"2-1","number":1,"name":"تعلم أول جزء من كتاب الغابة.","page":5},{"id":"2-2","number":2,"name":"أعرف معنى القدم اللينة.","page":5},{"id":"2-3","number":3,"name":"ما هي الشريعة؟","page":5},{"id":"2-4","number":4,"name":"ما هو حكم الغاب؟","page":5},{"id":"2-5","number":5,"name":"ما هو الوعد؟","page":5},{"id":"2-6","number":6,"name":"اشرح ما هي الصيحة الكبرى ودائرة الصخرة.","page":5},{"id":"2-7","number":7,"name":"أدّ التحية والسلام الكشفي وأعرف معانيهما.","page":5},{"id":"2-8","number":8,"name":"أعرف لباس الجراميز والزهرات على أنواعه.","page":5},{"id":"2-9","number":9,"name":"ما هي شارات الرتب في القطيع وشارات رتب القادة في الفوج؟","page":5},{"id":"2-10","number":10,"name":"أعقد فولارك.","page":5},{"id":"2-11","number":11,"name":"[نص هذا المطلب غير واضح في الصورة المرفقة؛ يرجى مراجعة الصفحة ٧ من الملف الأصلي.]","page":7},{"id":"2-12","number":12,"name":"عدد فوائد التنفس الصحيح من الأنف.","page":7},{"id":"2-13","number":13,"name":"[نص هذا المطلب غير واضح في الصورة المرفقة؛ يرجى مراجعة الصفحة ٧ من الملف الأصلي.]","page":7}]},{"name":"مرحلة المبتدئ","emoji":"🌿","items":[{"id":"3-1","number":1,"name":"هيا، شارك في رحلة صيد.","page":8},{"id":"3-2","number":2,"name":"شارك في سهرة نار للقطيع.","page":8},{"id":"3-3","number":3,"name":"تعلم الجزء الثاني من كتاب الغابة.","page":8},{"id":"3-4","number":4,"name":"قدم بحثاً عن نوع من أنواع الأشجار.","page":8},{"id":"3-5","number":5,"name":"ما هي شارات الرتب للقادة في مجلس المفوضية؟","page":8},{"id":"3-6","number":6,"name":"هل تعرف لباس الفرقة والعشيرة في فوجك؟","page":8},{"id":"3-7","number":7,"name":"تعلم عقدتي الوتد والفراشة.","page":8},{"id":"3-8","number":8,"name":"أصبحت جاهزاً لتشارك بإحدى الرحلات والمخيمات الكشفية.","page":8},{"id":"3-9","number":9,"name":"أصبحت جاهزاً لتقوم بحراسة مرضية.","page":8},{"id":"3-10","number":10,"name":"هيا، أرسم علم الجمعية وأعرف معناه.","page":8},{"id":"3-11","number":11,"name":"حدثنا عن اللوازم الشخصية للتخييم وقواعد الصحة العامة في المخيم، هل قمت بتطبيقها؟","page":8},{"id":"3-12","number":12,"name":"طبعاً اشتركت في نصب خيمة، حدثنا عن ذلك.","page":8},{"id":"3-13","number":13,"name":"يا نشيط، مارس الرياضة الصباحية وأعرف خمس حركات أساسية.","page":8},{"id":"3-14","number":14,"name":"يا نظيف، حافظ على نظافة وترتيب غرفتك في البيت وأعرف أهمية تهويتها وتعريضها للشمس يومياً.","page":8},{"id":"3-15","number":15,"name":"وطنك يريدك أن تعرف النشيد الوطني، مؤلفه وملحنه.","page":8},{"id":"3-16","number":16,"name":"قم بعمل يدوي للوجار.","page":8},{"id":"3-17","number":17,"name":"صمم دفتراً للأغاني والصرخات الكشفية والأناشيد الوطنية.","page":8},{"id":"3-18","number":18,"name":"أنشد ثلاثة أناشيد لقائدك.","page":8},{"id":"3-19","number":19,"name":"أظهر حماسك واشترك مع قطيعك بالأناشيد والأهازيج الجديدة.","page":8},{"id":"3-20","number":20,"name":"عليك إمضاء وسامين مختلفين.","page":8}]},{"name":"مرحلة النجمة الأولى","emoji":"⭐","items":[{"id":"4-1","number":1,"name":"ما معنى النجمة الأولى؟","page":9},{"id":"4-2","number":2,"name":"أعرف معنى الوردة الحمراء، فرائضها، وكيفية الوقاية منها.","page":9},{"id":"4-3","number":3,"name":"عليك زرع شتلتين والاعتناء بهما.","page":9},{"id":"4-4","number":4,"name":"حدثنا عن موطن قصتك.","page":9},{"id":"4-5","number":5,"name":"عدد لنا العوامل التي تحدد حالة الطقس (حرارة، رطوبة، ضغط جوي...).","page":9},{"id":"4-6","number":6,"name":"اجمع ثلاث مجموعات من البيئة ورتب كل منها بطريقة مختلفة.","page":9},{"id":"4-7","number":7,"name":"أعرف القسم الثالث من كتاب الغابة.","page":9},{"id":"4-8","number":8,"name":"أعط لمحة عن تاريخ القطيع والفوج.","page":10},{"id":"4-9","number":9,"name":"هو واجب يريدك أن تعرف معنى الوحدات الثلاث في شعار الجمعية (اللون، الشعار، النصر).","page":10},{"id":"4-10","number":10,"name":"ابذل جهداً لتعطي عرضاً موجزاً للقطيع عن موضوع يحدده لك قائدك.","page":10},{"id":"4-11","number":11,"name":"نفذ العقد الآتية: المربعة، الراهبي، المنزلقة.","page":10},{"id":"4-12","number":12,"name":"ما هي الاتجاهات الأربعة، وكيف تستخدم البوصلة؟","page":10},{"id":"4-13","number":13,"name":"عدد شارات تقييم الأثر.","page":10},{"id":"4-14","number":14,"name":"من المفروض أن تكون قد شاركت مع مجموعة أربع ليالي تخييم.","page":10},{"id":"4-15","number":15,"name":"لماذا نغسل الخضار والفاكهة قبل أكلها؟","page":10},{"id":"4-16","number":16,"name":"أعرف أصول تنظيف جرح بسيط والخطر عليه من الوساخة.","page":10},{"id":"4-17","number":17,"name":"هل تعلم ما هو ضرر الأدوية إن أخذت من دون مشورة الطبيب؟","page":10},{"id":"4-18","number":18,"name":"وطنك يريدك أن ترسم العلم اللبناني وتعرف ألوانه ومعانيه.","page":10},{"id":"4-19","number":19,"name":"وطنك يريدك أن تعلم بعض الأعياد الوطنية.","page":10},{"id":"4-20","number":20,"name":"وطنك يريدك أن تعرف سيرة بطل منه وقصة من تاريخه العريق.","page":10},{"id":"4-21","number":21,"name":"اسأل عن مراكز الخدمات العامة في منطقتك (مستوصف، صيدلية، شرطة...).","page":10},{"id":"4-22","number":22,"name":"ما هي قواعد المرور للمشاة؟ طبقها وأعرف بعض شارات السير.","page":10},{"id":"4-23","number":23,"name":"يجب أن يحتوي دفتر الغناء الخاص بك على ٥ أناشيد، ٧ أغانٍ و١٥ صرخة.","page":11},{"id":"4-24","number":24,"name":"قم بعمل مفيد للوجار (رسم، ترتيب...).","page":11},{"id":"4-25","number":25,"name":"عليك أن تقضي وسامين من مجموعتين مختلفتين.","page":11}]},{"name":"مرحلة النجمة الثانية","emoji":"🌟","items":[{"id":"5-1","number":1,"name":"انتقل إلى القسم الرابع من كتاب الغابة.","page":12},{"id":"5-2","number":2,"name":"ما معنى النجمة الثانية؟","page":12},{"id":"5-3","number":3,"name":"عليك بتربية أحد الحيوانات الأليفة أو معرفة خصائصه.","page":12},{"id":"5-4","number":4,"name":"اجمع الحطب لنار المخيم.","page":12},{"id":"5-5","number":5,"name":"ما هي الصافرات الكشفية المهمة؟","page":12},{"id":"5-6","number":6,"name":"الكشفية تريدك أن تعرف لمحة عامة عن تاريخها وتاريخ جمعيتك.","page":12},{"id":"5-7","number":7,"name":"ارسم وفسر هيكلية الجمعية.","page":12},{"id":"5-8","number":8,"name":"هيا، درب السداسي الذي تنتمي إليه على شيء جديد بموافقة قائدك (أغنية، عقدة، عمل يدوي...).","page":12},{"id":"5-9","number":9,"name":"نفذ عملاً خيرياً بموافقة قائدك.","page":12},{"id":"5-10","number":10,"name":"ارسم شعار الجمعية (الزنبقة).","page":12},{"id":"5-11","number":11,"name":"احضر لنا وجبة بسيطة في مخيم.","page":12},{"id":"5-12","number":12,"name":"اعقد عقدتي الصياد والكرسي البسيطة.","page":12},{"id":"5-13","number":13,"name":"تعرف إلى شارات المؤوس وفسر جملاً يعطيها لك قائدك.","page":12},{"id":"5-14","number":14,"name":"أنقل رسالة شفوية لمسافة ٢٠٠ متر.","page":12},{"id":"5-15","number":15,"name":"ارشد قائدك إلى الدب الأكبر والدب الأصغر.","page":12},{"id":"5-16","number":16,"name":"ساعد أحد أفراد السداسي الذي تنتمي إليه على اجتياز مرحلتي المرشح والقدم اللينة.","page":12},{"id":"5-17","number":17,"name":"عليك أن تعرف السباحة أو قيادة الدراجة الهوائية.","page":13},{"id":"5-18","number":18,"name":"يا بطل، تسلق حبلاً بعلو ثلاثة أمتار.","page":13},{"id":"5-19","number":19,"name":"ما هي طريقة استعمال الضمادات اللاصقة؟","page":13},{"id":"5-20","number":20,"name":"كيف نوقف نزيفاً في الأنف؟","page":13},{"id":"5-21","number":21,"name":"اصنع محملاً واحمله بمساعدة أحد أفراد السداسي.","page":13},{"id":"5-22","number":22,"name":"اشرح كيف تداوي بعض الحروق البسيطة.","page":13},{"id":"5-23","number":23,"name":"ما هي المركبات الخمس للطعام؟ ما أهمية كل منها؟ اذكر أحد مصادر كل منها.","page":13},{"id":"5-24","number":24,"name":"عدد أسباب تلوث مياه الشرب، منابع المياه، البحر... وطرق حمايتها.","page":13},{"id":"5-25","number":25,"name":"وطنك يريدك أن تعرف المدن الرئيسية فيه ومواقعها.","page":13},{"id":"5-26","number":26,"name":"وطنك يريدك أن تعرف خمسة مواقع أثرية فيه وأن تزور إحداها وتتعرف لمحة عنها.","page":13},{"id":"5-27","number":27,"name":"ما هي أهم المنتجات الزراعية اللبنانية؟ تحدث قليلاً عنها.","page":13},{"id":"5-28","number":28,"name":"ارسم خارطة لبنان مع تحديد أماكن المدن الرئيسية وخمسة مواقع أثرية.","page":13},{"id":"5-29","number":29,"name":"دلّ قائدك على كيفية الوصول من منزلك إلى مكان يحدده لك.","page":13},{"id":"5-30","number":30,"name":"هل كونت فكرة عن نظام الحكم في لبنان؟ ما هو؟","page":13},{"id":"5-31","number":31,"name":"حدثنا عن الخدمات التي تقدمها إحدى المؤسسات الحكومية.","page":13},{"id":"5-32","number":32,"name":"صلح بعض متاعك الخاصة وساعد الآخرين على تصليح بعض الأشياء المكسورة.","page":13},{"id":"5-33","number":33,"name":"يا فنان، ارسم لوحة بالقلم أو الألوان أو التلصيق عن جمال الطبيعة.","page":13},{"id":"5-34","number":34,"name":"اصنع من الطبيعة عملاً فنياً.","page":13},{"id":"5-35","number":35,"name":"هل أتممت تزيين دفتر الأغاني؟","page":13},{"id":"5-36","number":36,"name":"اقرأ الجرائد وقدم عرضاً موجزاً عن حدث مهم.","page":13},{"id":"5-37","number":37,"name":"اشرح كيف تستعمل بعض الأدوات المنزلية.","page":13},{"id":"5-38","number":38,"name":"اصنع لعبة صغيرة تعتمد على مبدأ أو ظاهرة علمية يحددها لك قائدك.","page":13}]}];
+
+let yellowDone=getStored('s6-books-yellow-progress',{});let yellowStage=0;
+// Transcribed from the user-provided original red notebook PDF, pages 8 through 29.
+const RED_MATALEB=[{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":1,"weight":3,"mandatory":true,"mandatoryNote":"","name":"أعرض تقريراً عن أهداف ومبادئ الحركة الكشفية مركزاً على الوعد والقانون.","page":9,"id":"1-0-1"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":2,"weight":4,"mandatory":true,"mandatoryNote":"","name":"أنشئ دفتراً شخصياً يتضمن تاريخ الحركة الكشفية ومؤسسها وتاريخ الجمعية والفوج والعشيرة، شارات التجمع باليدين والصفارة، الألبسة والشارات والرتب الكشفية، النشيد الوطني، نشيد الفوج والوحدة، التحية الكشفية ومدلولها.","page":9,"id":"1-0-2"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":3,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أعرف أنواع التجهيزات وكيفية توضيبها والمحافظة عليها: (الحبال، أنواعها وقوتها، الخيم، العصا الكشفية، البلطة، أدوات الطبخ ... إلخ).","page":9,"id":"1-0-3"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":4,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أتقن العقد والربطات والدورات الآتية وأعرف وجهة استعمالها: المربعة (الأفقية)، المثلثة (التوصيلية)، الوتد بنوعيها، الحطاب، الخلبة، الوصل المستقيم، الدورة المربعة، الدورة القطرية، تقصير الحبل.","page":9,"id":"1-0-4"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":5,"weight":3,"mandatory":true,"mandatoryNote":"بحري","name":"أتقن ١٠ عقد تستعمل في البحر وقم بتدريب اثنين من الأفراد الجدد عليها: Overhand knot, Stevedore’s knot, Bowline on a bight, Timber hitch, Rolling hitch, Marline Hitch, Midshipman’s hitch, Double bowline.","page":8,"id":"1-0-5"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":6,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أتقن العقد والربطات والدورات التالية وأعرف وجهة استعمالها: السماك، دورة وربطتين مثبتتين، ثلاث دورات، المشنقة، المنزلقة، عقدة الجر، عقدة المطافي (الكرسي)، الصياد، الدورة المتبادلة.","page":8,"id":"1-0-6"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":7,"weight":3,"mandatory":false,"mandatoryNote":"","name":"صمم وابن خمسة أنواع من المواقد ونوعاً واحداً من الأفران.","page":8,"id":"1-0-7"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":8,"weight":4,"mandatory":false,"mandatoryNote":"","name":"صمم وابن ثلاثة أنواع من الجسور أو السواري.","page":8,"id":"1-0-8"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":9,"weight":4,"mandatory":false,"mandatoryNote":"","name":"صمم وابن ثلاثة أنواع من الأبراج.","page":8,"id":"1-0-9"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":10,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم ببناء خيمة طبيعية حيث تقضي فيها ليلة واحدة مع رهطك.","page":8,"id":"1-0-10"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":11,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم ببناء مجسم لمخيم وحدة نموذجي مبيناً جميع الأقسام الرئيسية فيه.","page":8,"id":"1-0-11"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":12,"weight":3,"mandatory":false,"mandatoryNote":"","name":"خطط ونفذ مسابقة (كشفية أو عامة) معتمداً على شارات تتبع الأثر والرموز والمورس.","page":8,"id":"1-0-12"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":13,"weight":3,"mandatory":true,"mandatoryNote":"","name":"اشترك في مخيم لا تقل مدته عن ليلتين ومارس المهارات والفنون الكشفية التالية: نصب الخيمة، حفر الخنادق، بناء السور، استعمال العصا الكشفية، استعمال البلطة، إيقاد نار وطهي طعام عليها.","page":8,"id":"1-0-13"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":14,"weight":4,"mandatory":false,"mandatoryNote":"","name":"درب خمسة أفراد جدد (قطيع، فرق، عشائر) على المهارات الكشفية الآتية: نصب الخيمة، استعمال البلطة، إيقاد نار وطهي طعام عليها، استعمال العصا الكشفية، إتقان خمسة أنواع من العقد الكشفية.","page":8,"id":"1-0-14"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":15,"weight":2,"mandatory":true,"mandatoryNote":"بحري","name":"إشرح التوقيت العالمي Greenwich mean time and zone time.","page":10,"id":"1-0-15"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":16,"weight":2,"mandatory":true,"mandatoryNote":"بحري","name":"إشرح عملية المد والجزر.","page":10,"id":"1-0-16"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":17,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أعد تقريراً عن المبادئ الأساسية لقانون: غادر بدون أثر.","page":10,"id":"1-0-17"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":18,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشرح كيفية التحضير لرحلة في الطبيعة سيراً على الأقدام (في فصل الصيف والشتاء) مركزاً على القواعد الأساسية للسلامة العامة.","page":10,"id":"1-0-18"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":19,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشرح على الأقل أربع طرق لإيجاد ماء في الطبيعة وبرهن عملياً على الأقل طريقتين لكيفية جعلها صالحة للشرب.","page":10,"id":"1-0-19"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":20,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بإرسال واستقبال رسالة سيمافور تتضمن ٥ كلمات بدقيقة واحدة.","page":10,"id":"1-0-20"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":21,"weight":3,"mandatory":true,"mandatoryNote":"بحري","name":"قدم تقريراً عن الأعلام التي تستعمل في السفن والبحار.","page":10,"id":"1-0-21"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":22,"weight":4,"mandatory":true,"mandatoryNote":"","name":"برهن عملياً كيفية التصرف مع الحالات الآتية: Injuries or illness, hypothermia, heat reaction, muscle cramp, sun burn, stings, cuts scrapes, spinal injuries, hyperventilation.","page":10,"id":"1-0-22"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":23,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إعرف واجبات المسعف أمام المصاب.","page":10,"id":"1-0-23"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":24,"weight":4,"mandatory":false,"mandatoryNote":"","name":"حضر علبة إسعافات خاصة بك وتعلم كيفية استعمال محتوياتها.","page":10,"id":"1-0-24"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":25,"weight":5,"mandatory":false,"mandatoryNote":"","name":"مارس فنون الملاحة البرية: (الاتجاهات الستة عشر، استعمال البوصلة، صنع بوصلة، معرفة الشمال ليلاً ونهاراً، رموز ومصطلحات الخارطة).","page":10,"id":"1-0-25"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":26,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير دليل للرحلات في الطبيعة حيث يتضمن ١٠ رحلات سيراً على الأقدام و١٠ على الدراجة الهوائية.","page":11,"id":"1-0-26"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":27,"weight":5,"mandatory":false,"mandatoryNote":"","name":"تعلم استعمال GPS: Global Positioning System.","page":11,"id":"1-0-27"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":28,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بتطوير طريقة تدريب لإحدى المهارات الكشفية.","page":11,"id":"1-0-28"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":29,"weight":6,"mandatory":false,"mandatoryNote":"","name":"شارك في إحدى المخيمات العربية أو العالمية وقدم تقريراً عنها.","page":11,"id":"1-0-29"},{"group":"ملحق رقم ١ — الفنون الكشفية","part":null,"number":30,"weight":3,"mandatory":false,"mandatoryNote":"","name":"اشترك في المخيم الكشفي العالمي على الإنترنت.","page":11,"id":"1-0-30"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":1,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إسبح مسافة ٧٥ متراً مستخدماً مختلف أنواع السباحة. إسبح مسافة ٢٥ متراً على الظهر.","page":11,"id":"2-0-1"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":2,"weight":4,"mandatory":false,"mandatoryNote":"","name":"إسبح مسافة ١٥٠ متراً مستخدماً مختلف أنواع السباحة. إسبح مسافة ٥٠ متراً على الظهر.","page":11,"id":"2-0-2"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":3,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إشرح أهمية السباحة وما تقدمه من فوائد للجسم.","page":11,"id":"2-0-3"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":4,"weight":3,"mandatory":false,"mandatoryNote":"","name":"درب اثنين من الأفراد (قطيع، فرق، عشائر) على العوم.","page":11,"id":"2-0-4"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":5,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن: Dinghy canoe, kayak, catamaran.","page":11,"id":"2-0-5"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":6,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن: Motor cruiser, motor lifeboat, motor sailor, motor whaleboat.","page":11,"id":"2-0-6"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":7,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن: Pram, pulling whaleboat, punt, runabout.","page":12,"id":"2-0-7"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":8,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد الموانئ وقدم تقريراً عنه.","page":12,"id":"2-0-8"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":9,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم برحلة على المركب لمدة ساعتين.","page":12,"id":"2-0-9"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":10,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم برحلة صيد سمك ليوم كامل.","page":12,"id":"2-0-10"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":11,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة سفينة وقدم تقريراً عنها.","page":12,"id":"2-0-11"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":12,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم برحلة بحرية مدتها ساعة على الأقل بواسطة الحسكة.","page":12,"id":"2-0-12"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":13,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بتنفيذ مركب صغير من الطبيعة.","page":12,"id":"2-0-13"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":14,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشرح ومارس القواعد الأساسية للملاحة البحرية.","page":12,"id":"2-0-14"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":15,"weight":4,"mandatory":false,"mandatoryNote":"","name":"تعلم ومارس الـ snorkeling.","page":12,"id":"2-0-15"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":16,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشرح طريقة الاتصال البحرية: radiotelephone in marine.","page":12,"id":"2-0-16"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":17,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: paraseling.","page":12,"id":"2-0-17"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":18,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: rafting.","page":12,"id":"2-0-18"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":19,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إحضر دورة غطس: open water dive pool.","page":12,"id":"2-0-19"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":20,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم برحلة استكشافية لمنطقة معينة سيراً على الأقدام مسافة ٢٥ كلم (ذهاباً وإياباً) وقدم تقريراً عنها.","page":12,"id":"2-0-20"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":21,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إنزل على الحبل على طريقة rappel لمسافة ١٠ أمتار.","page":13,"id":"2-0-21"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":22,"weight":4,"mandatory":false,"mandatoryNote":"","name":"تعلم ركوب الخيل وكيفية الاعتناء به.","page":13,"id":"2-0-22"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":23,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم برحلة استكشافية على الدراجة الهوائية مع رهطك لمدة لا تقل عن ٣٦ ساعة مستخدماً خريطة وبوصلة أو GPS.","page":13,"id":"2-0-23"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":24,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بالتسلق على حائط معين لمسافة ١٠ أمتار على طريقة escalade.","page":13,"id":"2-0-24"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":25,"weight":4,"mandatory":false,"mandatoryNote":"","name":"مارس هواية التسلق وقم باجتياز أحد الكهوف بنجاح.","page":13,"id":"2-0-25"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":26,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم باجتياز مسافة ٣٠ متراً على طريقة hang gliding.","page":13,"id":"2-0-26"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":27,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد النوادي التي تستكشف المغاور والكهوف وقدم تقريراً عنها.","page":13,"id":"2-0-27"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":28,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: parascending.","page":13,"id":"2-0-28"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":29,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: powered aircraft.","page":13,"id":"2-0-29"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":30,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: gliding.","page":13,"id":"2-0-30"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":31,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: parachuting.","page":13,"id":"2-0-31"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":32,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: ballooning.","page":13,"id":"2-0-32"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":33,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: hover crafting.","page":13,"id":"2-0-33"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":34,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: paragliding.","page":13,"id":"2-0-34"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":35,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: potholing.","page":14,"id":"2-0-35"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":36,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: climbing.","page":14,"id":"2-0-36"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":37,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: hiking.","page":14,"id":"2-0-37"},{"group":"ملحق رقم ٢ — مهارات الهواء الطلق","part":null,"number":38,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بممارسة هواية: skin diving.","page":14,"id":"2-0-38"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":1,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بإجراء مقابلة مع محام أو قاض يدور موضوعها حول حقوق المواطن وواجباته.","page":14,"id":"3-0-1"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":2,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير عمل يدوي عن تاريخ لبنان منذ أقدم العصور إلى العصر الحديث مركزاً على التسلسل التاريخي.","page":14,"id":"3-0-2"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":3,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إرسم خريطة العالم.","page":14,"id":"3-0-3"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":4,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى الوسائل الإعلامية المرئية أو المكتوبة أو المسموعة وقدم تقريراً عن طريقة عملها مركزاً على موضوع: حرية الرأي والتعبير.","page":14,"id":"3-0-4"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":5,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد المتاحف وقدم تقريراً.","page":14,"id":"3-0-5"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":6,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إزرع ثلاثة أنواع من الخضار واعتن بها جيداً ومن ثم قم بقطفها.","page":15,"id":"3-0-6"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":7,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة المكتبة البيئية في وزارة البيئة وحدد مخاطر تلوث البيئة على سكان الأرض.","page":15,"id":"3-0-7"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":8,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشترك في مساعدة أحد الأفواج أو الوحدات الكشفية.","page":15,"id":"3-0-8"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":9,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن أهم أنواع الأشجار والنباتات التي تعيش في لبنان وإشرح فوائدها.","page":15,"id":"3-0-9"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":10,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد مراكز الإطفاء وتعلم الطرق الأساسية لإطفاء الحرائق، حرائق الأحراج، السوائل الملتهبة، الورق والأخشاب، الكهرباء، القنابل المحرقة، الغاز، وأنواع المطافئ التي تستعمل لها.","page":15,"id":"3-0-10"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":11,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بقراءة الدستور اللبناني مركزاً على نظام الحكم في لبنان والتنظيم الإداري فيه.","page":15,"id":"3-0-11"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":12,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن الجامعة العربية: أهدافها، تاريخها والمؤسسات التابعة لها.","page":15,"id":"3-0-12"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":13,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بشرح وثيقة حقوق الطفل والإنسان الصادرة عن هيئة الأمم المتحدة.","page":15,"id":"3-0-13"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":14,"weight":4,"mandatory":false,"mandatoryNote":"","name":"أعد لائحة بجميع المعامل التي تعيد تصنيع الورق وقم بزيارة أحدها وقدم تقريراً عنها.","page":15,"id":"3-0-14"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":15,"weight":4,"mandatory":false,"mandatoryNote":"","name":"إحضر جلسة محاكمة في قصر العدل وقدم تقريراً عنها.","page":15,"id":"3-0-15"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":16,"weight":3,"mandatory":false,"mandatoryNote":"","name":"خطط ومن ثم نفذ خدمة لإحدى المؤسسات الاجتماعية تختارها بنفسك.","page":16,"id":"3-0-16"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":17,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بمراسلة ثلاثة (جوالة أو رائدات) في الخارج وتبادل معهم المعلومات والخبرات والإشارات الكشفية.","page":16,"id":"3-0-17"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":18,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير خطاب تلقيه في إحدى نشاطات الفوج أو العشيرة.","page":16,"id":"3-0-18"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":19,"weight":4,"mandatory":false,"mandatoryNote":"","name":"أقنع اثنين من رفاقك بالدخول إلى العشيرة أو إلى الوحدات الأخرى.","page":16,"id":"3-0-19"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":20,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بإعداد محاضرة تحت عنوان: لا للتعصب والعنف والتمييز والنزاعات الداخلية وثم قم بعرضها أمام العشيرة.","page":16,"id":"3-0-20"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":21,"weight":3,"mandatory":false,"mandatoryNote":"","name":"حدد المشاكل العالمية التي يتأثر بها لبنان وقدم اقتراحات وحلول لها.","page":16,"id":"3-0-21"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":22,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة مركز بلدي وحدد دور كل من مجالس البلديات والمخاتير في المنطقة التي تعيش فيها.","page":16,"id":"3-0-22"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":23,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى هيئات الأمم المتحدة تختارها بنفسك وقدم تقريراً عن أهدافها وتاريخها والمؤسسات التابعة لها.","page":16,"id":"3-0-23"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":24,"weight":5,"mandatory":false,"mandatoryNote":"","name":"نظم مسرحية أو حفلة غنائية يعود ريعها إلى مساعدة إحدى المؤسسات الاجتماعية.","page":16,"id":"3-0-24"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":25,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن العولمة مبيناً تأثيرها على الفرد والمجتمع.","page":16,"id":"3-0-25"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":26,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى المؤسسات التي تهتم بتنظيم الأسرة وقدم تقريراً عنها.","page":16,"id":"3-0-26"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":27,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد المصارف اللبنانية وتعرف على طريقة عمله ومن ثم قدم تقريراً عنه.","page":16,"id":"3-0-27"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":28,"weight":6,"mandatory":false,"mandatoryNote":"","name":"إشترك بأحد المخيمات الكشفية العالمية أو العربية.","page":18,"id":"3-0-28"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":29,"weight":2,"mandatory":false,"mandatoryNote":"","name":"تبرع بالدم لبنك الدم في الصليب الأحمر اللبناني أو لأي شخص محتاج.","page":18,"id":"3-0-29"},{"group":"ملحق رقم ٣ — الوطن والمجتمع","part":null,"number":30,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى شركات التأمين وتعرف إلى برامجها وطريقة عملها.","page":18,"id":"3-0-30"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":1,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد المعارض الفنية وقدم تقريراً عنه.","page":18,"id":"4-0-1"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":2,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بالاشتراك بإحدى الحفلات الغنائية بأداء منفرد أو بأداء جماعي (كورس).","page":18,"id":"4-0-2"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":3,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن سبعة أنواع من الموسيقى العالمية.","page":18,"id":"4-0-3"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":4,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إحضر مسرحية تختارها بنفسك وقدم نقداً عنها.","page":18,"id":"4-0-4"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":5,"weight":3,"mandatory":false,"mandatoryNote":"","name":"مارس اثنين من المواهب الآتية: النحت، الرسم بأنواعه، شك الخرز أو حفر على الخشب.","page":18,"id":"4-0-5"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":6,"weight":5,"mandatory":false,"mandatoryNote":"","name":"مارس هواية كتابة القصص ومن ثم اكتب قصة واقرأها للجراميز والزهرات.","page":18,"id":"4-0-6"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":7,"weight":2,"mandatory":false,"mandatoryNote":"","name":"أتقن أحد أنواع الرقص.","page":17,"id":"4-0-7"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":8,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير تذكارات من الطبيعة وقم بتقديمها إلى قادة الوحدات في الفوج.","page":17,"id":"4-0-8"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":9,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن موضة الألبسة العالمية.","page":17,"id":"4-0-9"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":10,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أتقن العزف على آلة موسيقية تختارها بنفسك.","page":17,"id":"4-0-10"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":11,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بالاشتراك بإحدى الأعمال الفنية التي تقيمها الوحدة أو الفوج.","page":17,"id":"4-0-11"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":12,"weight":3,"mandatory":false,"mandatoryNote":"","name":"صمم ونفذ ملصقاً إعلانياً لأحد نشاطات الفوج أو الوحدة.","page":17,"id":"4-0-12"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":13,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بإخراج وتمثيل مسرحية مدتها عشر دقائق.","page":17,"id":"4-0-13"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":14,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشترك في تحرير وإعداد مجلة كشفية أو عامة.","page":17,"id":"4-0-14"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":15,"weight":4,"mandatory":false,"mandatoryNote":"","name":"تعلم تقنيات التصوير الفوتوغرافي وقم بزيارة ستوديو للتصوير ومارس عملية التحميض فيه.","page":17,"id":"4-0-15"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":16,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى محطات التلفزة وقدم تقريراً عنها.","page":17,"id":"4-0-16"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":17,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بتدريب مجموعة كشفية على إحدى الفقرات الفنية.","page":17,"id":"4-0-17"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":18,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أتقن إحدى المواهب التالية: التمويه، التنكر، face painting، الماكياج.","page":17,"id":"4-0-18"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":19,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد مراكز الكونسرفتوار اللبناني وقدم تقريراً عن برامجه الفنية.","page":17,"id":"4-0-19"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":20,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتقديم حفلة كشفية (عريف الاحتفال).","page":17,"id":"4-0-20"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":21,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بتصوير نشاط عام أو كشفي مستخدماً كاميرا الفيديو ومن ثم قم بعملية المونتاج.","page":19,"id":"4-0-21"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":22,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بالإشراف في أحد النشاطات على إحدى التقنيات الآتية: الصوت، الموسيقى، الإضاءة والديكور.","page":19,"id":"4-0-22"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":23,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بمقابلة أحد الفنانين التشكيليين وقدم تقريراً عن المقابلة.","page":19,"id":"4-0-23"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":24,"weight":6,"mandatory":false,"mandatoryNote":"","name":"أكتب مقالاً اجتماعياً وحاول نشره في إحدى الصحف المحلية.","page":19,"id":"4-0-24"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":25,"weight":4,"mandatory":false,"mandatoryNote":"","name":"إحضر حفلة موسيقية لإحدى الفرق السمفونية ومن ثم قم بإعداد بحث عن الآلات التي تتكون منها الفرقة.","page":19,"id":"4-0-25"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":26,"weight":4,"mandatory":false,"mandatoryNote":"","name":"خطط ونفذ مشروعاً فنياً يعود ريعه إلى إحدى المؤسسات الخيرية.","page":19,"id":"4-0-26"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":27,"weight":4,"mandatory":false,"mandatoryNote":"","name":"تعلم استعمال أحد برامج الكمبيوتر الآتية: quark express, photoshop, corel draw.","page":19,"id":"4-0-27"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":28,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بإجراء مقابلة فنية مع أحد الفنانين يدور موضوعها حول: الهواية والإحتراف.","page":19,"id":"4-0-28"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":29,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير معرض لإحدى الوحدات الكشفية (قطيع، فرق، عشائر).","page":19,"id":"4-0-29"},{"group":"ملحق رقم ٤ — الفن والثقافة","part":null,"number":30,"weight":5,"mandatory":false,"mandatoryNote":"","name":"إطلع على قواعد اللياقة من خلال قراءة كتاب أو حضور دورة متخصصة بهذا الموضوع.","page":19,"id":"4-0-30"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":1,"weight":4,"mandatory":false,"mandatoryNote":"","name":"تعلم كيفية استخدام أحد برامج معالجة النصوص word processor.","page":20,"id":"5-0-1"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":2,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشرح طريقة عمل الإنترنت والبريد الإلكتروني.","page":20,"id":"5-0-2"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":3,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى المستشفيات الكبرى وقدم تقريراً عن أقسامها وطريقة عملها.","page":20,"id":"5-0-3"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":4,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى شركات الكمبيوتر وقدم تقريراً عنها.","page":20,"id":"5-0-4"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":5,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد المراصد الجوية وتعرف على الآلات التي تستعمل في قياس الطقس.","page":20,"id":"5-0-5"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":6,"weight":3,"mandatory":false,"mandatoryNote":"","name":"تعلم كيفية الوقاية من أخطار التيار الكهربائي والحماية من الصواعق.","page":20,"id":"5-0-6"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":7,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد المصانع وتعرف على طريقة التصنيع والتعليب والتوزيع.","page":20,"id":"5-0-7"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":8,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة مرصد لقياس الهزات الأرضية وتعلم كيفية التصرف في الكوارث الطبيعية.","page":20,"id":"5-0-8"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":9,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة لأحدى المكتبات الجامعية الكبرى وتعرف على أقسامها وطريقة عملها.","page":20,"id":"5-0-9"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":10,"weight":4,"mandatory":false,"mandatoryNote":"","name":"إشرح طريقة عمل كل من الوسائل المعينة للعرض: Smart board, slide machine, LCD, overhead projector.","page":20,"id":"5-0-10"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":11,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة أحد كراجات ميكانيك السيارات وتعلم على أجزاء المحرك والأسباب الرئيسية للأعطال.","page":20,"id":"5-0-11"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":12,"weight":4,"mandatory":false,"mandatoryNote":"","name":"تعلم كيفية فك وتركيب حنفية الماء وبعض أعمال السنكرية.","page":21,"id":"5-0-12"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":13,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إلى معمل نجارة وتعرف على طريقة عمله وكيفية إستعمال أدواته.","page":21,"id":"5-0-13"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":14,"weight":3,"mandatory":false,"mandatoryNote":"","name":"تعلم استخدام برنامج spreadsheet على سبيل المثال: excel.","page":21,"id":"5-0-14"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":15,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير محاضرة عامة مستخدماً software presentation على سبيل المثال power point.","page":21,"id":"5-0-15"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":16,"weight":5,"mandatory":false,"mandatoryNote":"","name":"تعلم فك وتركيب أجزاء الكمبيوتر الشخصي.","page":21,"id":"5-0-16"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":17,"weight":3,"mandatory":false,"mandatoryNote":"","name":"حلل هذا القول: «التكنولوجيا نعمة أم نقمة».","page":21,"id":"5-0-17"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":18,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أعد تقريراً مصوراً عن إحدى الرحلات الفضائية.","page":21,"id":"5-0-18"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":19,"weight":3,"mandatory":false,"mandatoryNote":"","name":"تعلم كيفية تركيب اللمبة، المفتاح الكهربائي، معرفة قياس التيار الكهربائي، قراءة اللوحة الوصفية للأجهزة الكهربائية.","page":21,"id":"5-0-19"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":20,"weight":4,"mandatory":false,"mandatoryNote":"","name":"إشرح القواعد الأساسية للوقاية من أخطار الكمبيوتر والإنترنت وقدم تقريراً عن التوقيع الإلكتروني.","page":21,"id":"5-0-20"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":21,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى شركات Internet service provider وقدم تقريراً عن طريقة عملها.","page":21,"id":"5-0-21"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":22,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى شركات الإعلانات وتعرف على طريقة عملها.","page":21,"id":"5-0-22"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":23,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن إحدى الشركات العالمية الآتية: Macintosh, Acrobat, Toshiba, Compaq, Microsoft, IBM, Apple.","page":21,"id":"5-0-23"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":24,"weight":4,"mandatory":false,"mandatoryNote":"","name":"تعلم استخدام Linux operating system.","page":22,"id":"5-0-24"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":25,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى شركات تدقيق الحسابات وتعرف على طريقة عملها.","page":22,"id":"5-0-25"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":26,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم ببناء موقع خاص بك على الإنترنت مستخدماً أحد البرامج الآتية: Java, Front page, HTML, Flash أو غيرها.","page":22,"id":"5-0-26"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":27,"weight":4,"mandatory":false,"mandatoryNote":"","name":"تعلم استخدام إحدى قواعد البيانات كـ MS Access.","page":22,"id":"5-0-27"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":28,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى المختبرات الطبية وتعرف على مختلف أنواع الفحوصات المخبرية وقدم تقريراً عنها.","page":22,"id":"5-0-28"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":29,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قدم بحثاً عن القواعد الأساسية لعمل Robot.","page":22,"id":"5-0-29"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":30,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة المطار الدولي أو نادي الطيران وتعلم المبادئ الأساسية للطيران.","page":22,"id":"5-0-30"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":31,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة إحدى شركات السيارات الكبرى وتعرف على التكنولوجيا الحديثة في استخدام المحركات.","page":22,"id":"5-0-31"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":32,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة لإحدى شركات الهندسة وتعرف على المراحل التي تمر بها تنفيذ المشاريع الهندسية.","page":22,"id":"5-0-32"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":33,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشرح كيفية عمل الهاتف المحمول cellular.","page":22,"id":"5-0-33"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":34,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشرح كيفية عمل الأقمار الإصطناعية.","page":22,"id":"5-0-34"},{"group":"ملحق رقم ٥ — العلم والتكنولوجيا","part":null,"number":35,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إحضر ندوة توجيه مهني وتعرف على مختلف الإختصاصات المعتمدة في الجامعات.","page":22,"id":"5-0-35"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":1,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إشرح النظام الغذائي وقم بإعداد لائحة طعام لمدة يومين معتمداً على هذا النظام.","page":23,"id":"6-0-1"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":2,"weight":3,"mandatory":false,"mandatoryNote":"","name":"حدد خمسة أسباب من المشكلات الصحية التي يتعرض لها الشباب وكيفية الوقاية منها.","page":23,"id":"6-0-2"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":3,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إعرف مخاطر التدخين، الكحول، المخدرات ومشتقاتها.","page":23,"id":"6-0-3"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":4,"weight":3,"mandatory":false,"mandatoryNote":"","name":"تعلم رياضة: Ice skating وقدم تقريراً عنها.","page":23,"id":"6-0-4"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":5,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إشرح قانون إحدى الألعاب الفردية لإحدى المجموعات الكشفية.","page":23,"id":"6-0-5"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":6,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إشرح قانون إحدى الألعاب الجماعية لإحدى المجموعات الكشفية.","page":23,"id":"6-0-6"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":7,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إعرف الوقاية والعلاج للحالات الآتية: الإنفلونزا، وجع الرأس، ضربة الشمس، وجع الأذن، عسر الهضم، muscle cramp.","page":23,"id":"6-0-7"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":8,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أتقن ومارس ثلاثاً من هذه الألعاب الفردية: table tennis, tennis, badminton, swimming, roller blading, skate boarding, cycling, wrestling, track and field, archery, darts, golf, billiard, bowling, paragliding, karate, taekwondo, kick boxing, boxing.","page":23,"id":"6-0-8"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":9,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أتقن ومارس ثلاثاً من هذه الألعاب الجماعية: soccer, american football, basketball, handball, mini soccer, volleyball, squash, waterpolo, hockey...","page":23,"id":"6-0-9"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":10,"weight":6,"mandatory":false,"mandatoryNote":"","name":"إحضر دورة إسعافات أولية (١٦ ساعة): مسعف مجاز (صادرة عن الصليب الأحمر اللبناني).","page":23,"id":"6-0-10"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":11,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إعرف الإرشادات الأساسية للوقاية من الأمراض الآتية: السرطان، الإيدز، الأمراض التناسلية، ارتفاع وزن الجسم، القلب، العناية بالجلد.","page":24,"id":"6-0-11"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":12,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إكتب تقريراً عن: الروحية الرياضية ومدى إرتباطها بالروحية الكشفية.","page":24,"id":"6-0-12"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":13,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم برحلة على الثلج لمسافة ٣ كلم على طريقة ski de fond.","page":24,"id":"6-0-13"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":14,"weight":3,"mandatory":false,"mandatoryNote":"","name":"نظم إحدى الدورات الرياضية في لعبة فردية أو جماعية لإحدى المجموعات الكشفية.","page":24,"id":"6-0-14"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":15,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بتدريب إحدى المجموعات الكشفية على إحدى الألعاب الفردية.","page":24,"id":"6-0-15"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":16,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بتدريب إحدى المجموعات الكشفية على إحدى الألعاب الجماعية.","page":24,"id":"6-0-16"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":17,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير مسابقة معلومات رياضية لإحدى المجموعات الكشفية.","page":24,"id":"6-0-17"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":18,"weight":3,"mandatory":false,"mandatoryNote":"","name":"أتقن ومارس إثنتين من هذه الألعاب الفكرية: الشطرنج، داما، الليخة، سكرابل، ريسك ... إلخ.","page":24,"id":"6-0-18"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":19,"weight":5,"mandatory":false,"mandatoryNote":"","name":"إشرح مفصلاً خطر المنشطات على الرياضيين.","page":24,"id":"6-0-19"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":20,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن الدوري اللبناني للألعاب الفردية أو الجماعية.","page":24,"id":"6-0-20"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":21,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن: formula one.","page":24,"id":"6-0-21"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":22,"weight":3,"mandatory":false,"mandatoryNote":"","name":"تعلم رياضة: skiing وقدم تقريراً عنها.","page":24,"id":"6-0-22"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":23,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إعرض أمام العشيرة تاريخ الألعاب الأولمبية وجميع أنواع الرياضة التي تعتمد في هذه المسابقة مركزاً على تاريخ أحد اللاعبين المميزين.","page":24,"id":"6-0-23"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":24,"weight":5,"mandatory":false,"mandatoryNote":"","name":"قم بمقابلة مع أحد الرياضيين المحترفين في لبنان أو في الخارج يدور موضوعها عن حياته الإحترافية.","page":25,"id":"6-0-24"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":25,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم بحثاً عن الألعاب الأولمبية الشتوية مركزاً على أنواع الألعاب المعتمدة.","page":25,"id":"6-0-25"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":26,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إشترك في مسابقة رياضية (فردية أو جماعية) تحت إشراف إتحاد اللعبة أو وزارتي التربية والشباب والرياضة.","page":25,"id":"6-0-26"},{"group":"ملحق رقم ٦ — الصحة والجسم","part":null,"number":27,"weight":3,"mandatory":false,"mandatoryNote":"","name":"تعلم رياضة: snowboarding وقدم تقريراً عنها.","page":25,"id":"6-0-27"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":1,"weight":2,"mandatory":false,"mandatoryNote":"","name":"تعرف على كيفية العمل في أمانة السر.","page":25,"id":"7-1-1"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":2,"weight":2,"mandatory":false,"mandatoryNote":"","name":"تعرف على كيفية العمل في أمانة الصندوق.","page":25,"id":"7-1-2"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":3,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إحضر إجتماعاً واحداً لمجلس شورى قيادة الفوج.","page":25,"id":"7-1-3"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":4,"weight":2,"mandatory":false,"mandatoryNote":"","name":"أشرف على إحدى الأمانات في رهطك أو في العشيرة.","page":25,"id":"7-1-4"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":5,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بزيارة لأرشيف الجمعية وتعرف على طريقة تنظيمه.","page":25,"id":"7-1-5"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":6,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير مشروع مالي يعود ريعه لصندوق العشيرة.","page":25,"id":"7-1-6"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":7,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إعرف إستعمال الطلبات والتقارير الرسمية للفوج والوحدات وكيفية تعبئتها.","page":25,"id":"7-1-7"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":8,"weight":2,"mandatory":false,"mandatoryNote":"","name":"تعلم كيفية إنشاء سجلات للأفراد وقم بتعبئة أسماء إحدى الوحدات الكشفية.","page":26,"id":"7-1-8"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":9,"weight":2,"mandatory":false,"mandatoryNote":"","name":"أتقن التصرف في حال حصول حادث طارئ وأعرف كيفية إستعمال أوراق التأمين المعتمدة من قبل الجمعية.","page":26,"id":"7-1-9"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":10,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قم بتأسيس أمانة إدارية واحدة تراها مناسبة للفوج أو للوحدة أو للرهط.","page":26,"id":"7-1-10"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":11,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بشرح طريقة العمل الإداري لإثنين من العشيرة.","page":26,"id":"7-1-11"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"١ — التخصص القيادي","number":12,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بشرح كيفية العمل في أمانة الصندوق لإثنين من العشيرة.","page":26,"id":"7-1-12"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":1,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إقرأ وقدم ملخصاً عن كتاب الغابة (كيبلنغ).","page":26,"id":"7-2-1"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":2,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إبتكر قصة جديدة وقم بقراءتها للجراميز والزهرات.","page":26,"id":"7-2-2"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":3,"weight":2,"mandatory":false,"mandatoryNote":"","name":"درب الجراميز والزهرات على أغنيتين كشفيتين.","page":26,"id":"7-2-3"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":4,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير عمل يدوي للجراميز والزهرات.","page":26,"id":"7-2-4"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":5,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إحضر إجتماعاً واحداً لمجلس الصخرة.","page":26,"id":"7-2-5"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":6,"weight":2,"mandatory":false,"mandatoryNote":"","name":"درب الجراميز والزهرات على لعبتين كشفيتين.","page":26,"id":"7-2-6"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":7,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إشترك برحلة ترفيهية أو نشاط كشفي طويل مع القطيع.","page":26,"id":"7-2-7"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":8,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إحضر مراسم وعد جرموز أو زهرة.","page":27,"id":"7-2-8"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":9,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتدريب اثنين من الجراميز أو الزهرات على اجتياز مرحلة القدم اللينة.","page":27,"id":"7-2-9"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":10,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتدريب اثنين من الجراميز أو الزهرات على اثنين من شارات الهواية الخاصة بالفرع.","page":27,"id":"7-2-10"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":11,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إشرح مفصلاً نظام القطيع والسواديس وطريقة عملهم.","page":27,"id":"7-2-11"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٢ — تخصص قنادس أو زهرات وجراميز","number":12,"weight":4,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن منهاج القنادس أو الزهرات والجراميز مركزاً على الناحية التربوية فيه.","page":27,"id":"7-2-12"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":1,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إقرأ وقدم ملخصاً عن كتاب الكشفية للفتيان.","page":27,"id":"7-3-1"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":2,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إبتكر لعبة فكرية مستخدماً الرموز وقم بتنفيذها على الكشافة أو المرشدات.","page":27,"id":"7-3-2"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":3,"weight":2,"mandatory":false,"mandatoryNote":"","name":"درب الكشافة أو المرشدات على أغنيتين كشفيتين.","page":27,"id":"7-3-3"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":4,"weight":2,"mandatory":false,"mandatoryNote":"","name":"درب الكشافة أو المرشدات على مهارة كشفية.","page":27,"id":"7-3-4"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":5,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إحضر إجتماعاً واحداً لمجلس شرف وشورى الفرقة.","page":27,"id":"7-3-5"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":6,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير عمل يدوي للكشافة أو المرشدات.","page":27,"id":"7-3-6"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":7,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إشترك برحلة ترفيهية أو نشاط كشفي طويل مع الفرق.","page":27,"id":"7-3-7"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":8,"weight":2,"mandatory":false,"mandatoryNote":"","name":"شارك في سهرة حلف لكشاف أو لمرشدة وقم بإحضار مراسم الحلف.","page":28,"id":"7-3-8"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":9,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتدريب اثنين من الكشافة أو المرشدات على اجتياز مرحلة الكشاف المبتدئ.","page":28,"id":"7-3-9"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":10,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتدريب اثنين من الكشافة أو المرشدات على اثنين من شارات الهواية الخاصة بالفرع.","page":28,"id":"7-3-10"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":11,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إشرح مفصلاً نظام الفرق والطلائع وطريقة عمله.","page":28,"id":"7-3-11"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٣ — تخصص مرشدات وكشافة","number":12,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن منهاج المرشدات والكشافة مركزاً على الناحية التربوية فيه.","page":28,"id":"7-3-12"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":1,"weight":3,"mandatory":false,"mandatoryNote":"","name":"إقرأ وقدم ملخصاً عن كتاب الجوالة في طريق النجاح.","page":28,"id":"7-4-1"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":2,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إقنع اثنين من الشباب على الأقل للإنضمام إلى العشيرة.","page":28,"id":"7-4-2"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":3,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إحضر إجتماعاً واحداً لمجلس شورى وشرف العشيرة.","page":28,"id":"7-4-3"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":4,"weight":2,"mandatory":false,"mandatoryNote":"","name":"حدد دور الرائدة أو الجوال في خدمة المجتمع.","page":28,"id":"7-4-4"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":5,"weight":2,"mandatory":false,"mandatoryNote":"","name":"أد مهمة مساعد رائد رهط أو رائد رهط لمدة معينة بنجاح.","page":28,"id":"7-4-5"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":6,"weight":2,"mandatory":false,"mandatoryNote":"","name":"درب الرائدات والجوالة على أغنيتين كشفيتين.","page":28,"id":"7-4-6"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":7,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قم بتحضير عمل يدوي للرائدات والجوالة.","page":28,"id":"7-4-7"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":8,"weight":2,"mandatory":false,"mandatoryNote":"","name":"شارك بثلاثة أنشطة على صعيد جمعية أو مفوضية.","page":29,"id":"7-4-8"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":9,"weight":2,"mandatory":false,"mandatoryNote":"","name":"قدم بحثاً عن مبادئ وأهداف جمعية الكشاف اللبناني مركزاً على الناحية التربوية والإجتماعية والوطنية.","page":29,"id":"7-4-9"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":10,"weight":2,"mandatory":false,"mandatoryNote":"","name":"خطط لبرنامج تربوي تقوم بتنفيذه مع العشيرة.","page":29,"id":"7-4-10"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":11,"weight":2,"mandatory":false,"mandatoryNote":"","name":"إشرح مفصلاً نظام العشائر والأرهاط وطريقة عملهم.","page":29,"id":"7-4-11"},{"group":"ملحق رقم ٧ — التخصص القيادي","part":"٤ — تخصص رائدات وجوالة","number":12,"weight":3,"mandatory":false,"mandatoryNote":"","name":"قدم تقريراً عن منهاج الرائدات والجوالة مركزاً على الناحية التربوية فيه.","page":29,"id":"7-4-12"}];
+const RED_GROUPS=["ملحق رقم ١ — الفنون الكشفية","ملحق رقم ٢ — مهارات الهواء الطلق","ملحق رقم ٣ — الوطن والمجتمع","ملحق رقم ٤ — الفن والثقافة","ملحق رقم ٥ — العلم والتكنولوجيا","ملحق رقم ٦ — الصحة والجسم","ملحق رقم ٧ — التخصص القيادي"];
+const allViews=['home','green','green-rank','red','yellow','yellow-stage','auth'];
+function showView(id){document.body.dataset.book=(id==='green'||id==='green-rank')?'green':id==='red'?'red':(id==='yellow'||id==='yellow-stage')?'yellow':'neutral';for(const key of allViews){document.getElementById(key+'-view').classList.toggle('hidden',key!==id)}document.getElementById('nav-home').classList.toggle('active',id==='home');document.getElementById('nav-books').classList.toggle('active',id!=='home');document.title=(id==='home'?'S6-Books':id==='auth'?'الحساب | S6-Books':id==='green'||id==='green-rank'?'الدفتر الأخضر | S6-Books':id==='red'?'الدفتر الأحمر | S6-Books':'الدفتر الأصفر | S6-Books');window.scrollTo({top:0,behavior:'instant'})}
+function route(){const hash=decodeURIComponent(location.hash||'#home');const yellowMatch=hash.match(/^#yellow-stage-(\d+)$/);if(yellowMatch){const n=Number(yellowMatch[1])-1;if(n>=0&&n<YELLOW_STAGES.length){renderYellowStage(n);return}}const match=hash.match(/^#green-rank-(\d+)$/);if(match){const idx=Number(match[1])-1;if(idx>=0&&idx<ranks.length){openRank(idx);return}}if(hash==='#green'){showView('green');return}if(hash==='#red'){showView('red');renderRed();return}if(hash==='#yellow'){showView('yellow');renderYellowHome();return}if(['#login','#signup','#account'].includes(hash)){chooseAuthMode(hash==='#signup'?'signup':'login');showView('auth');return}showView('home');if(hash==='#books')setTimeout(()=>document.getElementById('books').scrollIntoView({block:'start'}),0)}
+function openRank(i){rankIndex=i;document.getElementById('rank-number').textContent='الرتبة '+ar(i+1)+' من '+ar(ranks.length);document.getElementById('rank-name').textContent=ranks[i][0];document.getElementById('rank-emoji').textContent=ranks[i][1];greenPage=1;updatePage();renderGreenTasks();showView('green-rank')}
+function updatePage(){const img=document.getElementById('green-page-image');img.src=imageURL(greenPage);img.alt='الدفتر الأخضر — الصفحة '+ar(greenPage);document.getElementById('green-page').value=String(greenPage);document.getElementById('green-page-link').href=imageURL(greenPage);document.getElementById('green-page-status').textContent='الصفحة '+ar(greenPage)+' من '+ar(PAGE_COUNT)+' · الصورة تحتاج إلى اتصال بالإنترنت';document.getElementById('green-prev').disabled=greenPage===1;document.getElementById('green-next').disabled=greenPage===PAGE_COUNT}
+function setPage(n){greenPage=Math.min(PAGE_COUNT,Math.max(1,n));updatePage()}
+function renderGreenTasks(){const items=Array.isArray(greenState[rankIndex])?greenState[rankIndex]:[];const parent=document.getElementById('green-tasks');parent.innerHTML=items.map((v,i)=>'<div class="task '+(v.done?'done':'')+'"><input aria-label="إنجاز المطلب" data-task="'+i+'" type="checkbox" '+(v.done?'checked':'')+'><span class="task-text">'+escapeHTML(v.text)+'</span><button type="button" aria-label="حذف المطلب" data-delete="'+i+'">×</button></div>').join('');const done=items.filter(x=>x.done).length;document.getElementById('green-progress').textContent=ar(done)+' / '+ar(items.length);document.getElementById('green-progress-fill').style.width=items.length?(100*done/items.length)+'%':'0%'}
+function addGreenTask(){const input=document.getElementById('green-task-input');const value=input.value.trim();if(!value)return;if(!Array.isArray(greenState[rankIndex]))greenState[rankIndex]=[];greenState[rankIndex].push({text:value,done:false});input.value='';setStored('s6-greenbook-local',greenState);renderGreenTasks()}
+function normalizeQuery(s){return String(s??'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[ًٌٍَُِّْـ]/g,'').trim()}
+function redGroupOptions(){const groupSel=document.getElementById('red-group');groupSel.innerHTML='<option value="all">جميع الملاحق</option>'+RED_GROUPS.map((g,i)=>'<option value="'+i+'">'+escapeHTML(g)+'</option>').join('')}
+function redItemSearch(item,query){if(!query)return true;const s=normalizeQuery([item.number,ar(item.number),item.name,item.group,item.part,item.weight,item.page,ar(item.page),item.mandatoryNote].join(' '));return s.includes(query)}
+function getVisibleRed(){const query=normalizeQuery(document.getElementById('red-search').value);const flag=document.getElementById('red-filter').value;const group=document.getElementById('red-group').value;const part=document.getElementById('red-part').value;return RED_MATALEB.filter(item=>{if(group!=='all'&&RED_GROUPS[Number(group)]!==item.group)return false;if(part!=='all'&&item.part!==part)return false;if(flag==='required'&&!item.mandatory)return false;if(flag==='optional'&&item.mandatory)return false;if(flag==='done'&&!redDone[item.id])return false;if(flag==='todo'&&redDone[item.id])return false;return redItemSearch(item,query)})}
+function renderRed(){const filtered=getVisibleRed();const done=RED_MATALEB.filter(x=>redDone[x.id]).length;document.getElementById('red-progress').textContent=ar(done)+' / '+ar(RED_MATALEB.length);document.getElementById('red-progress-fill').style.width=(100*done/RED_MATALEB.length)+'%';document.getElementById('red-count').textContent=ar(filtered.length)+' من '+ar(RED_MATALEB.length)+' مطلب';let previous='';document.getElementById('red-table-body').innerHTML=filtered.map(item=>{const part=item.part||'';const cur=item.group+'|'+part;let header='';if(cur!==previous){previous=cur;header='<tr class="section-tr"><td colspan="5"><strong>'+escapeHTML(item.group)+'</strong>'+(part?'<span class="section-part">'+escapeHTML(part)+'</span>':'')+'</td></tr>'}return header+'<tr class="'+(redDone[item.id]?'completed':'')+'"><td class="number-cell">'+ar(item.number)+'</td><td><div class="requirement-text">'+escapeHTML(item.name)+'</div><span class="page-tag" title="رقم الصفحة في الدفتر الأحمر">ص. '+ar(item.page)+'</span></td><td class="weight-cell">'+ar(item.weight)+'</td><td class="col-icon">'+(item.mandatory?'<span class="required-icon" title="إجباري" aria-label="إجباري">⚜</span>'+(item.mandatoryNote?'<small class="mandatory-note">'+escapeHTML(item.mandatoryNote)+'</small>':''):'<span class="not-required" title="غير إجباري">—</span>')+'</td><td class="col-icon"><input type="checkbox" aria-label="تم إنجاز المطلب '+ar(item.number)+' من '+escapeHTML(item.group)+'" data-red-check="'+escapeHTML(item.id)+'" '+(redDone[item.id]?'checked':'')+'></td></tr>'}).join('')||'<tr><td colspan="5" class="empty-table">لا توجد مطالب تطابق هذا البحث أو الاختيار.</td></tr>'}
+function updateRedPart(){const gidx=document.getElementById('red-group').value;const sel=document.getElementById('red-part');const group=RED_GROUPS[Number(gidx)];const parts=[...new Set(RED_MATALEB.filter(x=>x.group===group&&x.part).map(x=>x.part))];sel.hidden=!parts.length;sel.innerHTML='<option value="all">جميع التخصصات</option>'+parts.map(p=>'<option value="'+escapeHTML(p)+'">'+escapeHTML(p)+'</option>').join('');renderRed()}
+
+
+function renderYellowHome(){
+ const all=YELLOW_STAGES.flatMap(s=>s.items);
+ const done=all.filter(x=>yellowDone[x.id]).length;
+ document.getElementById('yellow-progress-summary').textContent=ar(done)+' / '+ar(all.length);
+ document.getElementById('yellow-progress-fill').style.width=(all.length?100*done/all.length:0)+'%';
+ document.getElementById('yellow-rank-grid').innerHTML=YELLOW_STAGES.map((stage,i)=>{
+   const d=stage.items.filter(x=>yellowDone[x.id]).length;
+   return '<a class="rank-card" href="#yellow-stage-'+(i+1)+'"><span class="emoji">'+stage.emoji+'</span><h3>'+escapeHTML(stage.name)+'</h3><p>'+ar(d)+' / '+ar(stage.items.length)+' مطلب</p><span>عرض المطالب ←</span></a>';
+ }).join('');
+}
+function renderYellowStage(i){
+ yellowStage=i;const stage=YELLOW_STAGES[i];
+ document.getElementById('yellow-stage-index').textContent='المرحلة '+ar(i+1)+' من '+ar(YELLOW_STAGES.length);
+ document.getElementById('yellow-stage-title').textContent=stage.name;
+ document.getElementById('yellow-stage-icon').textContent=stage.emoji;
+ const done=stage.items.filter(x=>yellowDone[x.id]).length;
+ document.getElementById('yellow-stage-progress').textContent=ar(done)+' / '+ar(stage.items.length);
+ document.getElementById('yellow-stage-progress-fill').style.width=(100*done/stage.items.length)+'%';
+ document.getElementById('yellow-tasks').innerHTML=stage.items.map(x=>'<label class="yellow-task '+(yellowDone[x.id]?'is-done':'')+'"><span class="yellow-no">'+ar(x.number)+'</span><span><p>'+escapeHTML(x.name)+'</p><span class="source-page">الصفحة '+ar(x.page)+' من الكتاب</span></span><input aria-label="إنجاز المطلب '+ar(x.number)+'" type="checkbox" data-yellow="'+x.id+'" '+(yellowDone[x.id]?'checked':'')+'></label>').join('');
+ showView('yellow-stage');
+}
+document.getElementById('yellow-tasks').addEventListener('change',e=>{
+ const id=e.target.dataset.yellow;if(!id)return;
+ yellowDone[id]=Boolean(e.target.checked);
+ setStored('s6-books-yellow-progress',yellowDone);
+ renderYellowStage(yellowStage);
+});
+renderYellowHome();
+
+// Login, local named profiles, cloud progress and portable backups.
+function setAuthMessage(msg,isError=false){const el=document.getElementById('auth-message');el.textContent=msg||'';el.classList.toggle('auth-hide',!msg);el.classList.toggle('error',Boolean(isError))}
+function chooseAuthMode(mode){authMode=mode==='signup'?'signup':'login';document.getElementById('auth-tab-login').classList.toggle('selected',authMode==='login');document.getElementById('auth-tab-signup').classList.toggle('selected',authMode==='signup');document.getElementById('auth-confirm-field').classList.toggle('auth-hide',authMode!=='signup');document.getElementById('auth-confirm').required=authMode==='signup';document.getElementById('auth-password').autocomplete=authMode==='signup'?'new-password':'current-password';document.getElementById('auth-submit').textContent=authMode==='signup'?'إنشاء حساب سحابي':'تسجيل الدخول السحابي';setAuthMessage('')}
+function updateAccountDisplay(){
+  document.getElementById('account-nav').textContent=accountUser?'⚜ حسابي':'♙ تسجيل الدخول';
+  document.getElementById('account-nav').href=accountUser?'#account':'#login';
+  document.getElementById('auth-guest-panel').classList.toggle('auth-hide',!!accountUser);
+  document.getElementById('auth-user-panel').classList.toggle('auth-hide',!accountUser);
+  document.getElementById('auth-user-email').textContent=accountUser?.name||'';
+  document.getElementById('account-note').textContent=accountUser?.local?'ملف محلي على هذا الجهاز. للمزامنة التلقائية، أنشئ حساباً سحابياً بكلمة سر.':'التقدم مربوط بحسابك السحابي ويمكن تحميله عند الدخول من جهاز آخر.';
+  const guestRed=getStored('s6-books-red-progress',{}),guestGreen=getStored('s6-greenbook-local',{}),guestYellow=getStored('s6-books-yellow-progress',{});
+  const hasGuest=Object.values(guestRed).some(Boolean)||Object.values(guestYellow).some(Boolean)||Object.values(guestGreen).some(v=>Array.isArray(v)&&v.length>0);
+  document.getElementById('auth-import').style.display=accountUser&&hasGuest?'block':'none';
+}
+window.s6SetAccount=function(user,data){
+  accountUser=user?{uid:user.uid,name:user.name||user.username||user.uid,local:!!user.local}:null;
+  if(accountUser){redDone=data?.redDone&&typeof data.redDone==='object'?data.redDone:{};greenState=data?.greenState&&typeof data.greenState==='object'?data.greenState:{};yellowDone=data?.yellowDone&&typeof data.yellowDone==='object'?data.yellowDone:{}}
+  else{redDone=getStored('s6-books-red-progress',{});greenState=getStored('s6-greenbook-local',{});yellowDone=getStored('s6-books-yellow-progress',{})}
+  updateAccountDisplay();renderGreenTasks();renderRed();renderYellowHome();if(location.hash.startsWith('#yellow-stage-'))renderYellowStage(yellowStage);
+};
+window.s6GetProgress=()=>({redDone,greenState,yellowDone});
+window.s6ImportGuest=function(){
+  if(!accountUser)return;
+  const gRed=getStored('s6-books-red-progress',{}),gGreen=getStored('s6-greenbook-local',{}),gYellow=getStored('s6-books-yellow-progress',{});for(const [k,v] of Object.entries(gYellow))if(v)yellowDone[k]=true;
+  for(const [k,v] of Object.entries(gRed))if(v)redDone[k]=true;
+  for(const [key,items] of Object.entries(gGreen)){
+    if(!Array.isArray(items))continue;
+    const existing=Array.isArray(greenState[key])?greenState[key]:[];
+    for(const item of items)if(item&&typeof item.text==='string'&&!existing.some(x=>x.text===item.text))existing.push({text:item.text,done:!!item.done});
+    greenState[key]=existing;
+  }
+  renderRed();renderGreenTasks();renderYellowHome();
+  setStored('s6-books-red-progress',redDone);
+  setAuthMessage('تم دمج التقدم الموجود على هذا الجهاز مع الملف الحالي.');
+};
+function localName(name){return String(name).trim().replace(/\s+/g,' ').toLocaleLowerCase()}
+function signInLocal(){
+  const name=document.getElementById('auth-email').value.trim();
+  if(name.length<2||name.length>50){setAuthMessage('اكتب اسماً من حرفين إلى ٥٠ حرفاً.',true);return}
+  const uid=localName(name),data=getStored('s6-local-profile:'+uid,{redDone:{},greenState:{}});
+  window.s6SetAccount({uid,name,local:true},data);
+  document.getElementById('auth-save-status').textContent='◉ حفظ محلي فقط — ليس مزامنة تلقائية';
+  setAuthMessage('تم فتح الملف المحلي. لمزامنة تلقائية بين الأجهزة، استخدم حساباً سحابياً باسم وكلمة سر.');location.hash='#account';
+}
+document.getElementById('auth-tab-login').addEventListener('click',()=>{chooseAuthMode('login');location.hash='#login'});
+document.getElementById('auth-tab-signup').addEventListener('click',()=>{chooseAuthMode('signup');location.hash='#signup'});
+document.getElementById('auth-local').addEventListener('click',signInLocal);
+document.getElementById('auth-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(!window.s6Cloud?.ready){setAuthMessage('المزامنة السحابية تحتاج نشر المشروع الكامل مع وظائف Netlify. يمكنك الآن استعمال «دخول محلي بالاسم فقط» ونقل التقدم برمز النسخ الاحتياطي.',true);return}
+  const submit=document.getElementById('auth-submit');const name=document.getElementById('auth-email').value.trim();const pass=document.getElementById('auth-password').value;
+  if(authMode==='signup'&&pass!==document.getElementById('auth-confirm').value){setAuthMessage('كلمتا السر غير متطابقتين.',true);return}
+  if(pass.length<8){setAuthMessage('اختر كلمة سر خاصة من ٨ أحرف على الأقل.',true);return}
+  submit.disabled=true;setAuthMessage('جارٍ الاتصال بحسابك السحابي...');
+  try{if(authMode==='signup')await window.s6Cloud.signup(name,pass);else await window.s6Cloud.login(name,pass);document.getElementById('auth-form').reset();location.hash='#account';setAuthMessage('✓ تم فتح حسابك وتحميل تقدّمك.')}
+  catch(err){setAuthMessage(window.s6Cloud.errorText(err),true)}finally{submit.disabled=false}
+});
+document.getElementById('auth-signout').addEventListener('click',async()=>{
+  const leaving=accountUser;
+  if(!leaving)return;
+  try{if(!leaving.local)await window.s6Cloud?.logout?.();window.s6SetAccount(null,null);location.hash='#login';setAuthMessage('تم تسجيل الخروج.');document.getElementById('auth-save-status').textContent=''}
+  catch(err){setAuthMessage(String(err.message||err),true)}
+});
+document.getElementById('auth-import').addEventListener('click',window.s6ImportGuest);
+function progressCode(){
+  const progress=window.s6GetProgress();
+  const compact={v:1,red:Object.keys(progress.redDone).filter(k=>progress.redDone[k]),green:progress.greenState,yellow:Object.keys(progress.yellowDone||{}).filter(k=>progress.yellowDone[k])};
+  const raw=new TextEncoder().encode(JSON.stringify(compact));let str='';for(const b of raw)str+=String.fromCharCode(b);
+  return 'S6P1-'+btoa(str).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+document.getElementById('backup-export').addEventListener('click',async()=>{
+  const code=progressCode();document.getElementById('backup-code').value=code;
+  try{await navigator.clipboard.writeText(code);setAuthMessage('✓ تم نسخ رمز التقدم. الصقه على جهازك الثاني.')}catch{setAuthMessage('تم إعداد الرمز داخل الصندوق. حدّده وانسخه.')}
+});
+document.getElementById('backup-import').addEventListener('click',()=>{
+  try{
+    const code=document.getElementById('backup-code').value.trim();if(!code.startsWith('S6P1-'))throw Error('invalid');
+    let c=code.slice(5).replace(/-/g,'+').replace(/_/g,'/');c+='='.repeat((4-c.length%4)%4);
+    const chars=atob(c);const bytes=Uint8Array.from(chars,ch=>ch.charCodeAt(0));const data=JSON.parse(new TextDecoder().decode(bytes));
+    if(data.v!==1||!Array.isArray(data.red)||!data.green||typeof data.green!=='object')throw Error('invalid');
+    for(const key of data.red)if(typeof key==='string'&&key.length<60)redDone[key]=true;for(const key of (Array.isArray(data.yellow)?data.yellow:[]))if(typeof key==='string'&&key.length<60)yellowDone[key]=true;
+    for(const [key,items] of Object.entries(data.green)){
+      if(!Array.isArray(items))continue;
+      const dst=Array.isArray(greenState[key])?greenState[key]:[];
+      for(const item of items)if(item&&typeof item.text==='string'&&item.text.length<=300&&!dst.some(x=>x.text===item.text))dst.push({text:item.text,done:!!item.done});
+      greenState[key]=dst;
+    }
+    setStored('s6-books-red-progress',redDone);setStored('s6-greenbook-local',greenState);setStored('s6-books-yellow-progress',yellowDone);
+    renderGreenTasks();renderRed();renderYellowHome();setAuthMessage('✓ تم استيراد التقدم ودمجه مع التقدم الحالي.');
+  }catch{setAuthMessage('رمز التقدم غير صالح. انسخ الرمز كاملاً من جهازك الأول.',true)}
+});
+updateAccountDisplay();
+
+document.getElementById('rank-grid').innerHTML=ranks.map((r,i)=>'<a href="#green-rank-'+(i+1)+'" class="rank-card"><span class="emoji">'+r[1]+'</span><h3>'+escapeHTML(r[0])+'</h3><p>الرتبة '+ar(i+1)+' من ٦</p><span>فتح الرتبة ←</span></a>').join('');
+document.getElementById('green-page').innerHTML=Array.from({length:PAGE_COUNT},(_,i)=>'<option value="'+(i+1)+'">'+ar(i+1)+' / '+ar(PAGE_COUNT)+'</option>').join('');
+document.getElementById('green-prev').addEventListener('click',()=>setPage(greenPage-1));document.getElementById('green-next').addEventListener('click',()=>setPage(greenPage+1));document.getElementById('green-page').addEventListener('change',e=>setPage(Number(e.target.value)));document.getElementById('green-page-image').addEventListener('error',()=>document.getElementById('green-page-status').textContent='تعذّر عرض الصورة. تحقّق من الاتصال بالإنترنت أو اضغط «فتح الصورة الأصلية».');document.getElementById('green-add-task').addEventListener('click',addGreenTask);document.getElementById('green-task-input').addEventListener('keydown',e=>{if(e.key==='Enter')addGreenTask()});document.getElementById('green-tasks').addEventListener('change',e=>{if(e.target.dataset.task===undefined)return;const item=greenState[rankIndex][Number(e.target.dataset.task)];if(!item)return;item.done=e.target.checked;setStored('s6-greenbook-local',greenState);renderGreenTasks()});document.getElementById('green-tasks').addEventListener('click',e=>{if(e.target.dataset.delete===undefined)return;greenState[rankIndex].splice(Number(e.target.dataset.delete),1);setStored('s6-greenbook-local',greenState);renderGreenTasks()});redGroupOptions();
+document.getElementById('red-search').addEventListener('input',renderRed);
+document.getElementById('red-filter').addEventListener('change',renderRed);
+document.getElementById('red-group').addEventListener('change',updateRedPart);
+document.getElementById('red-part').addEventListener('change',renderRed);
+document.getElementById('red-table-body').addEventListener('change',e=>{if(!e.target.dataset.redCheck)return;redDone[e.target.dataset.redCheck]=e.target.checked;setStored('s6-books-red-progress',redDone);renderRed()});
+window.addEventListener('hashchange',route);route();
+</script>
+
+<script>
+// Netlify Functions + Netlify Blobs: accounts work only when this source project is deployed with Functions.
+(function(){
+ const endpoint='/.netlify/functions/profile';
+ const banner=document.getElementById('auth-setup-banner');
+ const saveStatus=document.getElementById('auth-save-status');
+ let token='';try{token=localStorage.getItem('s6-cloud-token')||''}catch{}
+ let saveTimer=null,saveChain=Promise.resolve(),lastUid='';
+ const messages={exists:'الاسم مستخدم بالفعل. جرّب اسماً مختلفاً أو سجّل الدخول.',invalid:'اسم المستخدم أو كلمة السر غير صحيحين.',rate:'محاولات كثيرة. جرّب لاحقاً.',session:'انتهت الجلسة. سجّل الدخول مجدداً.',offline:'الخدمة السحابية غير متاحة في هذا النشر.',network:'تعذّر الاتصال بالإنترنت.'};
+ const errorText=(err)=>messages[err?.message]||err?.message||'حدث خطأ أثناء الاتصال.';
+ async function request(action,params={},useToken=true){
+   let res;
+   try{res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...(useToken&&token?{'Authorization':'Bearer '+token}:{})},body:JSON.stringify({action,...params}),cache:'no-store'})}catch{throw Error('network')}
+   let data;try{data=await res.json()}catch{throw Error('offline')}
+   if(!res.ok)throw Error(data.error||'offline');return data;
+ }
+ async function finishAuth(result){
+   token=result.token;try{localStorage.setItem('s6-cloud-token',token)}catch{}
+   lastUid=result.user.uid;window.s6SetAccount({uid:result.user.uid,name:result.user.name,local:false},result.progress||{});
+   saveStatus.textContent='✓ تم تحميل التقدم من حسابك السحابي';
+ }
+ async function flushSave(){
+   if(saveTimer){clearTimeout(saveTimer);saveTimer=null}
+   if(!accountUser||accountUser.local||!token||lastUid!==accountUser.uid)return;
+   const uid=accountUser.uid;
+   const data=window.s6GetProgress();
+   saveStatus.textContent='جارٍ حفظ التقدم على الإنترنت...';
+   saveChain=saveChain.catch(()=>{}).then(()=>request('save',{progress:data}));
+   try{await saveChain;if(accountUser?.uid===uid)saveStatus.textContent='✓ التقدم محفوظ على الإنترنت'}
+   catch(err){if(accountUser?.uid===uid)saveStatus.textContent='⚠ فشل الحفظ: '+errorText(err);throw err}
+ }
+ function queueSave(){if(!accountUser||accountUser.local)return;saveStatus.textContent='تغييرات تنتظر الحفظ...';clearTimeout(saveTimer);saveTimer=setTimeout(()=>{flushSave().catch(()=>{})},800)}
+ window.s6Cloud={ready:false,errorText,queueSave,
+   signup:async(name,password)=>finishAuth(await request('signup',{name,password},false)),
+   login:async(name,password)=>finishAuth(await request('login',{name,password},false)),
+   logout:async()=>{await flushSave().catch(()=>{});try{await request('logout')}finally{token='';lastUid='';try{localStorage.removeItem('s6-cloud-token')}catch{}}}};
+ async function init(){
+   if(location.protocol==='file:'){
+     banner.textContent='تعمل الحسابات المحلية والنسخ الاحتياطي عند فتح ملف HTML. للمزامنة التلقائية بين الأجهزة، انشر مجلد المشروع كاملاً على Netlify مع Functions.';return;
+   }
+   try{
+     const res=await fetch(endpoint,{method:'GET',cache:'no-store'});
+     const data=await res.json();if(!res.ok||!data.ok)throw Error('offline');
+     window.s6Cloud.ready=true;banner.textContent='✓ المزامنة السحابية متاحة. استخدم اسمك وكلمة سر خاصة لتجد تقدمك على أي جهاز.';
+     if(token){try{const result=await request('load');lastUid=result.user.uid;window.s6SetAccount({uid:result.user.uid,name:result.user.name},result.progress||{});saveStatus.textContent='✓ تمت استعادة الجلسة والتقدم من الإنترنت'}catch{token='';try{localStorage.removeItem('s6-cloud-token')}catch{}}}
+   }catch{
+     banner.textContent='المزامنة السحابية غير مفعلة في هذا الرابط. يعمل الدخول المحلي بالاسم والنسخ الاحتياطي، لكن انتقال التقدم تلقائياً بين الأجهزة يحتاج نشر وظائف Netlify الموجودة داخل ZIP.';
+   }
+ }
+ init();
+})();
+</script>
+</body>
+</html>
