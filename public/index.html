@@ -47,11 +47,11 @@ footer{text-align:center;border-top:1px solid var(--border);background:#fff;padd
 /* Printable, one-A4-sheet-per-requirement export for personal notebooks.
    Native browser PDF printing preserves Arabic shaping and embedded answer images. */
 #pdf-export-root{position:absolute;left:-100000px;top:0;width:210mm;visibility:hidden;pointer-events:none;background:white;color:#24303b;font-family:Cairo,Tahoma,Arial,sans-serif;direction:rtl}
-.pdf-sheet{width:210mm;height:296mm;padding:15mm 16mm 12mm;box-sizing:border-box;background:white;color:#24303b;display:flex;flex-direction:column;gap:7mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
+.pdf-sheet{width:210mm;height:296mm;padding:15mm 16mm 12mm;box-sizing:border-box;background:linear-gradient(180deg,var(--pdf-tint,#f7f8f9) 0%,white 17%,white 100%);color:#24303b;display:flex;flex-direction:column;gap:7mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
 .pdf-sheet:last-child{break-after:auto;page-break-after:auto}
-.pdf-top{display:flex;align-items:center;justify-content:space-between;gap:10mm;border-bottom:1.2mm solid var(--pdf-accent);padding-bottom:5mm;flex:none}
+.pdf-top{display:flex;align-items:center;gap:10mm;border-bottom:1.2mm solid var(--pdf-accent);padding:5mm;background:var(--pdf-tint,#f7f8f9);border-radius:3mm;flex:none}
 .pdf-top-brand{color:var(--pdf-accent);font-weight:900;font-size:17pt;direction:ltr}
-.pdf-top-title{text-align:left;font-size:11pt;font-weight:900;color:#26313b}
+.pdf-top-title{text-align:right;font-size:16pt;font-weight:900;color:var(--pdf-accent)}
 .pdf-detail{flex:1;min-height:0;overflow:hidden}
 .pdf-fit{width:100%;transform-origin:top right}
 .pdf-kicker{color:var(--pdf-accent);font-weight:900;font-size:11pt;margin-bottom:3mm}
@@ -71,6 +71,17 @@ footer{text-align:center;border-top:1px solid var(--border);background:#fff;padd
  .pdf-sheet{box-shadow:none!important}
 }
 
+
+.matlab-return-highlight{outline:3px solid var(--accent);outline-offset:4px;transition:outline-color .25s}
+/* Improved phone experience for the personal notebook and editor. */
+@media(max-width:620px){
+  .editor-actions{align-items:stretch;flex-direction:column}
+  .editor-actions>.btn,.editor-actions>button{width:100%;min-height:46px}
+  .task-card .btn.ghost{font-size:12px!important;grid-column:2;justify-self:start}
+  .pdf-export-actions{display:grid!important;grid-template-columns:1fr;gap:10px}
+  .pdf-export-actions .btn{width:100%;min-height:48px}
+  .return-to-matlab{width:100%;justify-content:center;margin:0 0 14px}
+}
 </style></head>
 <body data-book="neutral">
 <header><nav class="container"><a class="brand" href="#home"><span class="mark">⚜</span><span>S6-Books<small>الدفاتر الكشفية · فوج صيدا السادس</small></span></a><div class="navlinks"><a href="#books">الدفاتر</a><a href="#home">الرئيسية</a><a href="#account">حسابي</a></div></nav></header>
@@ -4544,7 +4555,7 @@ function renderRedRows(){
  const items=RECORDS.red.filter(it=>(f.group==='all'||it.group===RED_GROUPS[Number(f.group)])&&(!q||normalizeArabic([it.name,it.number,it.group,it.part||''].join(' ')).includes(q))&&(f.done==='all'||(f.done==='done'&&isDone('red',it.id))||(f.done==='todo'&&!isDone('red',it.id))||(f.done==='mandatory'&&it.mandatory)));
  document.getElementById('red-body').innerHTML=items.map(it=>{
   let sect='';let section=it.group+'|'+(it.part||'');if(section!==last){last=section;sect=`<tr class="section-row"><td colspan="5">${escapeHTML(it.group)} ${it.part?'· '+escapeHTML(it.part):''}</td></tr>`;}
-  return sect+`<tr><td><input type="checkbox" data-check-book="red" data-check-id="${escapeHTML(it.id)}" ${isDone('red',it.id)?'checked':''} aria-label="تم إنجاز المطلب ${ar(it.number)}"></td><td class="number">${ar(it.number)}</td><td><a class="item-link" href="#solve/red/${it.id}">${escapeHTML(it.name)}</a><div class="meta">ص. ${ar(it.page)}${hasWork('red',it.id)?' · 📝 يوجد حل':''}</div></td><td class="nowrap">${ar(it.weight)}</td><td class="nowrap">${it.mandatory?'⚜ '+escapeHTML(it.mandatoryNote||'إجباري'):'—'}</td></tr>`;
+  return sect+`<tr id="matlab-red-${escapeHTML(it.id)}"><td><input type="checkbox" data-check-book="red" data-check-id="${escapeHTML(it.id)}" ${isDone('red',it.id)?'checked':''} aria-label="تم إنجاز المطلب ${ar(it.number)}"></td><td class="number">${ar(it.number)}</td><td><a class="item-link" href="#solve/red/${it.id}">${escapeHTML(it.name)}</a><div class="meta">ص. ${ar(it.page)}${hasWork('red',it.id)?' · 📝 يوجد حل':''}</div></td><td class="nowrap">${ar(it.weight)}</td><td class="nowrap">${it.mandatory?'⚜ '+escapeHTML(it.mandatoryNote||'إجباري'):'—'}</td></tr>`;
  }).join('')||'<tr><td colspan="5">لا توجد مطالب مطابقة</td></tr>';
 }
 function normalizeArabic(s){return String(s||'').toLocaleLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ًٌٍَُِّْـ]/g,'').trim()}
@@ -4555,7 +4566,7 @@ function stageHome(book,index){
  const done=items.filter(it=>isDone(book,it.id)).length;
  let group='';const rows=items.map(it=>{
   const header=it.group!==group?(group=it.group,`<div class="meta" style="font-weight:900;font-size:14px;color:var(--accent);margin:15px 0 2px">${escapeHTML(it.group)}</div>`):'';
-  return header+`<div class="task-card ${isDone(book,it.id)?'done':''}"><input type="checkbox" data-check-book="${book}" data-check-id="${escapeHTML(it.id)}" ${isDone(book,it.id)?'checked':''} aria-label="إنجاز المطلب ${escapeHTML(it.number)}"><div><span class="number">المطلب ${ar(it.number)}</span><a href="#solve/${book}/${it.id}">${escapeHTML(it.name)}</a><div class="meta">PDF · ص. ${ar(it.page)}${hasWork(book,it.id)?' · 📝 يوجد حل':''}</div></div><a class="btn ghost" style="font-size:11px" href="#solve/${book}/${it.id}">حلك ←</a></div>`;
+  return header+`<div id="matlab-${book}-${escapeHTML(it.id)}" class="task-card ${isDone(book,it.id)?'done':''}"><input type="checkbox" data-check-book="${book}" data-check-id="${escapeHTML(it.id)}" ${isDone(book,it.id)?'checked':''} aria-label="إنجاز المطلب ${escapeHTML(it.number)}"><div><span class="number">المطلب ${ar(it.number)}</span><a href="#solve/${book}/${it.id}">${escapeHTML(it.name)}</a><div class="meta">PDF · ص. ${ar(it.page)}${hasWork(book,it.id)?' · 📝 يوجد حل':''}</div></div><a class="btn ghost" style="font-size:11px" href="#solve/${book}/${it.id}">حلك ←</a></div>`;
  }).join('');
  setScreen(book,`<a class="crumb" href="#${book}">→ جميع ${book==='green'?'الرتب':'المراحل'}</a>${heading(book,name,'المطالب وأرقامها حسب PDF الأصلي')}${bookTab(book,'book')}${progressBar(done,items.length)}<div class="task-list">${rows}</div>`);
 }
@@ -4563,8 +4574,11 @@ function taskInfo(book,id){return ITEM_BY_BOOK[book]?.get(String(id))}
 function groupName(book,it){return book==='red'?it.group+(it.part?' · '+it.part:''):it.group;}
 function detail(book,id){
  const it=taskInfo(book,id);if(!it)return bookHome(book);
- const k=taskKey(book,id),w=progress.work[k]||{},back=book==='red'?'#red':book==='green'?'#stage/green/'+it.rank:'#stage/yellow/'+it.stage;
- setScreen(book,`<a class="crumb" href="${back}">→ الرجوع إلى المطالب</a>${heading(book,'المطلب رقم '+ar(it.number),groupName(book,it))}${bookTab(book,'book')}<div class="panel"><div class="editor-info"><span class="badge">رقم المطلب: ${ar(it.number)}</span><span class="badge">صفحة PDF: ${ar(it.page)}</span>${it.weight!=null?`<span class="badge">التثقيل: ${ar(it.weight)}</span>`:''}${it.mandatory?'<span class="badge">⚜ إجباري</span>':''}<h2>${escapeHTML(it.name)}</h2><div class="meta">${escapeHTML(groupName(book,it))}</div></div><label class="editor-label" for="answer-text">حلك</label><textarea id="answer-text" placeholder="حلك" rows="8" maxlength="4000">${escapeHTML(w.answer||'')}</textarea><label class="editor-label" for="answer-photo">أضف صورة لحلك (اختياري)</label><input id="answer-photo" type="file" accept="image/jpeg,image/png,image/webp,image/*"><p class="small">اختر صورة من جهازك. سيتم تصغيرها تلقائياً لحفظها. لا ترفع صوراً تحتوي على معلومات شخصية.</p><div id="photo-slot"></div><div class="editor-actions"><label style="display:inline-flex;align-items:center;gap:10px;font-weight:900"><input type="checkbox" id="answer-completed" ${isDone(book,id)?'checked':''}> أنجزت هذا المطلب</label><button class="btn primary" id="save-answer" type="button">حفظ حلك</button><a class="btn ghost" href="#personal/${book}">دفترك الشخصي ←</a></div><div id="edit-status" class="status" aria-live="polite"></div></div>`);
+ const k=taskKey(book,id),w=progress.work[k]||{},fallbackBack=book==='red'?'#red':book==='green'?'#stage/green/'+it.rank:'#stage/yellow/'+it.stage;
+ const origin=getMatlabOrigin(book,id),back=origin?.hash||fallbackBack;
+ setScreen(book,`<a class="crumb return-to-matlab" id="return-to-matlab" href="${escapeHTML(back)}">→ العودة إلى المطلب في مكانه</a>${heading(book,'المطلب رقم '+ar(it.number),groupName(book,it))}${bookTab(book,'book')}<div class="panel"><div class="editor-info"><span class="badge">رقم المطلب: ${ar(it.number)}</span><span class="badge">صفحة PDF: ${ar(it.page)}</span>${it.weight!=null?`<span class="badge">التثقيل: ${ar(it.weight)}</span>`:''}${it.mandatory?'<span class="badge">⚜ إجباري</span>':''}<h2>${escapeHTML(it.name)}</h2><div class="meta">${escapeHTML(groupName(book,it))}</div></div><label class="editor-label" for="answer-text">حلك</label><textarea id="answer-text" placeholder="حلك" rows="8" maxlength="4000">${escapeHTML(w.answer||'')}</textarea><label class="editor-label" for="answer-photo">أضف صورة لحلك (اختياري)</label><input id="answer-photo" type="file" accept="image/jpeg,image/png,image/webp,image/*"><p class="small">اختر صورة من جهازك. سيتم تصغيرها تلقائياً لحفظها. لا ترفع صوراً تحتوي على معلومات شخصية.</p><div id="photo-slot"></div><div class="editor-actions"><label style="display:inline-flex;align-items:center;gap:10px;font-weight:900"><input type="checkbox" id="answer-completed" ${isDone(book,id)?'checked':''}> أنجزت هذا المطلب</label><button class="btn primary" id="save-answer" type="button">حفظ حلك</button><a class="btn ghost" href="#personal/${book}">دفترك الشخصي ←</a></div><div id="edit-status" class="status" aria-live="polite"></div></div>`);
+ const returnBtn=document.getElementById('return-to-matlab');
+ if(returnBtn)returnBtn.addEventListener('click',()=>{const ctx=getMatlabOrigin(book,id);pendingMatlabReturn={...ctx,hash:back,book,id};});
  const text=document.getElementById('answer-text');let typingTimer=null;
  text.addEventListener('input',()=>{clearTimeout(typingTimer);showStatus('لم تُحفظ التعديلات بعد');typingTimer=setTimeout(()=>saveWorkAnswer(book,id,false),850)});
  document.getElementById('save-answer').addEventListener('click',()=>{clearTimeout(typingTimer);saveWorkAnswer(book,id,true)});
@@ -4589,14 +4603,155 @@ function personal(book){
  const items=RECORDS[book].filter(it=>isDone(book,it.id)||hasWork(book,it.id));
  let rows=items.map(it=>{
   const w=progress.work[taskKey(book,it.id)]||{};
-  return `<article class="personal-card"><div class="personal-head"><span class="badge">${escapeHTML(groupName(book,it))} · المطلب ${ar(it.number)}</span><span class="badge">${isDone(book,it.id)?'✓ أنجزته':'✎ قيد الحل'}</span></div><h3>${escapeHTML(it.name)}</h3>${w.answer?.trim()?'<blockquote>'+escapeHTML(w.answer)+'</blockquote>':'<p class="small">لم تُضف إجابة مكتوبة.</p>'}${w.hasPhoto?`<div class="photo-entry" data-photo-book="${book}" data-photo-id="${escapeHTML(it.id)}"><p class="small">جارٍ تحميل الصورة...</p></div>`:''}<div class="editor-actions"><a class="btn ghost" href="#solve/${book}/${it.id}">فتح حلك وتعديله ←</a><span class="small">صفحة PDF: ${ar(it.page)}</span></div></article>`;
+  return `<article id="matlab-${book}-${escapeHTML(it.id)}" class="personal-card"><div class="personal-head"><span class="badge">${escapeHTML(groupName(book,it))} · المطلب ${ar(it.number)}</span><span class="badge">${isDone(book,it.id)?'✓ أنجزته':'✎ قيد الحل'}</span></div><h3>${escapeHTML(it.name)}</h3>${w.answer?.trim()?'<blockquote>'+escapeHTML(w.answer)+'</blockquote>':'<p class="small">لم تُضف إجابة مكتوبة.</p>'}${w.hasPhoto?`<div class="photo-entry" data-photo-book="${book}" data-photo-id="${escapeHTML(it.id)}"><p class="small">جارٍ تحميل الصورة...</p></div>`:''}<div class="editor-actions"><a class="btn ghost" href="#solve/${book}/${it.id}">فتح حلك وتعديله ←</a><span class="small">صفحة PDF: ${ar(it.page)}</span></div></article>`;
  }).join('');
- setScreen(book,`<a class="crumb" href="#${book}">→ الرجوع إلى الدفتر</a>${heading(book,'دفترك الشخصي','جميع الحلول والمطالب التي أنجزتها، بترتيب ظهورها في PDF')}${bookTab(book,'personal')}<div class="panel"><div class="progress-row"><span>مطالب أنجزتها أو أضفت لها حلاً</span><span>${ar(items.length)}</span></div><p class="small" style="margin-top:9px">تظهر إجاباتك والصور التي أرفقتها، مرتبةً بحسب ترتيب المطالب في الكتاب الأصلي.</p><div class="editor-actions"><button class="btn primary" type="button" id="export-personal-pdf" ${items.length?'':'disabled'}>📄 تصدير PDF — كل مطلب في صفحة</button><span id="personal-pdf-status" class="small" role="status">اختر «حفظ بصيغة PDF» من نافذة الطباعة. يتم تضمين حلك وصورك.</span></div></div><div class="personal-list">${rows||'<div class="empty"><h2>دفترك الشخصي فارغ حالياً</h2><p>اضغط على أي مطلب، اكتب «حلك» أو أرفق صورة، ثم احفظه. ستظهر إجابتك هنا.</p><a class="btn" href="#'+book+'">عرض المطالب ←</a></div>'}</div>`);
+ setScreen(book,`<a class="crumb" href="#${book}">→ الرجوع إلى الدفتر</a>${heading(book,'دفترك الشخصي','جميع الحلول والمطالب التي أنجزتها، بترتيب ظهورها في PDF')}${bookTab(book,'personal')}<div class="panel"><div class="progress-row"><span>مطالب أنجزتها أو أضفت لها حلاً</span><span>${ar(items.length)}</span></div><p class="small" style="margin-top:9px">تظهر إجاباتك والصور التي أرفقتها، مرتبةً بحسب ترتيب المطالب في الكتاب الأصلي.</p><div class="editor-actions pdf-export-actions"><button class="btn primary" type="button" id="download-personal-pdf" ${items.length?'':'disabled'}>⬇ تحميل PDF مباشرة (للهاتف والكمبيوتر)</button><button class="btn ghost" type="button" id="export-personal-pdf" ${items.length?'':'disabled'}>🖨 طباعة / حفظ PDF</button><span id="personal-pdf-status" class="small" role="status">التحميل المباشر يعمل على الهاتف، ويمكنك اختيار الطباعة أيضاً. كل مطلب في صفحة واحدة وبألوان دفتره.</span></div></div><div class="personal-list">${rows||'<div class="empty"><h2>دفترك الشخصي فارغ حالياً</h2><p>اضغط على أي مطلب، اكتب «حلك» أو أرفق صورة، ثم احفظه. ستظهر إجابتك هنا.</p><a class="btn" href="#'+book+'">عرض المطالب ←</a></div>'}</div>`);
  for(const el of app.querySelectorAll('.photo-entry'))displayPhoto(el.dataset.photoBook,el.dataset.photoId,el);
  const exportButton=document.getElementById('export-personal-pdf');
  if(exportButton)exportButton.addEventListener('click',()=>exportPersonalPDF(book));
+ const downloadBtn=document.getElementById('download-personal-pdf');
+ if(downloadBtn)downloadBtn.addEventListener('click',()=>downloadPersonalPDF(book));
 }
+
+// Download a PDF directly. Works on modern mobile browsers without a print dialog or external PDF service.
+// Pages are rendered with browser Canvas so Arabic shaping and user photos display consistently.
+const A4_PDF_W=595.28,A4_PDF_H=841.89;
+const PDF_CANVAS_W=1110,PDF_CANVAS_H=1569;
+function pdfRgba(hex,a){const c=hex.replace('#','');return `rgba(${parseInt(c.slice(0,2),16)},${parseInt(c.slice(2,4),16)},${parseInt(c.slice(4,6),16)},${a})`}
+function splitTextLines(ctx,text,width){
+ const rows=[];
+ for(const para of String(text??'').replace(/\r/g,'').split('\n')){
+  if(!para.trim()){rows.push('');continue}
+  let line='';
+  for(const word of para.split(/\s+/)){
+   const next=line?line+' '+word:word;
+   if(line&&ctx.measureText(next).width>width){rows.push(line);line=word}
+   else line=next;
+   if(ctx.measureText(line).width>width){
+    let temp='';const chars=Array.from(line);line='';
+    for(const char of chars){if(temp&&ctx.measureText(temp+char).width>width){rows.push(temp);temp=char}else temp+=char}
+    line=temp;
+   }
+  }
+  rows.push(line);
+ }
+ return rows;
+}
+function writeTextLines(ctx,lines,x,y,lineHeight,maxLines=Infinity){
+ for(const line of lines.slice(0,maxLines)){if(line)ctx.fillText(line,x,y);y+=lineHeight}
+ return y;
+}
+function loadPDFImage(uri){return new Promise(resolve=>{if(!uri||!uri.startsWith('data:image/'))return resolve(null);const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=uri})}
+function waitPaint(){return new Promise(resolve=>setTimeout(resolve,0))}
+async function renderPersonalPDFPage(book,item,work,photo,position,total){
+ const canvas=document.createElement('canvas');canvas.width=PDF_CANVAS_W;canvas.height=PDF_CANVAS_H;
+ const ctx=canvas.getContext('2d',{alpha:false});
+ const accent=PDF_ACCENTS[book],tint=PDF_TINTS[book],ink='#24303b',right=PDF_CANVAS_W-84,left=84,width=right-left;
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle=accent;ctx.fillRect(0,0,canvas.width,20);ctx.fillRect(0,canvas.height-16,canvas.width,16);
+ ctx.fillStyle=tint;ctx.fillRect(54,60,canvas.width-108,205);
+ ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';
+ ctx.fillStyle=accent;ctx.font='900 36px Cairo, Tahoma, Arial, sans-serif';ctx.fillText(BOOK[book].title,right,85);
+ ctx.font='700 26px Cairo, Tahoma, Arial, sans-serif';ctx.fillText('دفترك الشخصي',right,143);
+ ctx.font='600 19px Cairo, Tahoma, Arial, sans-serif';ctx.fillText('المطلب '+ar(item.number)+' • '+groupName(book,item),right,203,width);
+ ctx.fillStyle=accent;ctx.fillRect(left,294,width,4);
+ ctx.fillStyle=accent;ctx.font='800 26px Cairo, Tahoma, Arial, sans-serif';ctx.fillText('المطلب رقم '+ar(item.number),right,322);
+ const req=String(item.name||'');
+ let reqFont=27,reqLines=[];
+ do{ctx.font='700 '+reqFont+'px Cairo, Tahoma, Arial, sans-serif';reqLines=splitTextLines(ctx,req,width);if(reqLines.length*reqFont*1.6<=240)break;reqFont-=1}while(reqFont>=15);
+ ctx.fillStyle=ink;ctx.font='700 '+reqFont+'px Cairo, Tahoma, Arial, sans-serif';
+ const reqBottom=writeTextLines(ctx,reqLines,right,377,reqFont*1.64);
+ let metaY=reqBottom+16;
+ ctx.font='500 19px Cairo, Tahoma, Arial, sans-serif';ctx.fillStyle='#66717e';
+ const details=['ص. '+ar(item.page),item.weight!=null?'التثقيل: '+ar(item.weight):'',item.mandatory?'⚜ إجباري':'',isDone(book,item.id)?'✓ مكتمل':'قيد الحل'].filter(Boolean).join('   •   ');
+ ctx.fillText(details,right,metaY,width);metaY+=52;
+ ctx.fillStyle=pdfRgba(accent,.35);ctx.fillRect(left,metaY,width,2);
+ const solutionTop=metaY+26;
+ ctx.fillStyle=accent;ctx.font='800 29px Cairo, Tahoma, Arial, sans-serif';ctx.fillText('حلك',right,solutionTop);
+ const contentTop=solutionTop+52,footerTop=canvas.height-99;
+ let photoImg=await loadPDFImage(photo);
+ // Decide the space allocated to the photo and answer, keeping each item on one A4 page.
+ const remaining=Math.max(160,footerTop-contentTop-20);
+ const answer=work.answer?.trim()||'لا يوجد حل مكتوب لهذا المطلب.';
+ let answerFont=24,lines=[],lineHeight=34,imgHeight=0;
+ for(;answerFont>=10;answerFont--){
+  ctx.font='500 '+answerFont+'px Cairo, Tahoma, Arial, sans-serif';
+  lines=splitTextLines(ctx,answer,width);
+  lineHeight=answerFont*1.48;
+  const maxPicture=photoImg?Math.min(remaining*.44,500):0;
+  const availableAnswer=remaining-maxPicture-(photoImg?30:0);
+  if(lines.length*lineHeight<=availableAnswer){imgHeight=maxPicture;break}
+ }
+ // Exceptionally long answers are shrunk to fit the page, never paginated mid-requirement.
+ if(answerFont<10){answerFont=10;lineHeight=14.5;ctx.font='500 10px Cairo, Tahoma, Arial, sans-serif';lines=splitTextLines(ctx,answer,width);imgHeight=photoImg?Math.max(70,Math.min(210,remaining-lines.length*lineHeight-20)):0}
+ ctx.fillStyle='#27323c';ctx.font='500 '+answerFont+'px Cairo, Tahoma, Arial, sans-serif';
+ const answerBottom=writeTextLines(ctx,lines,right,contentTop,lineHeight);
+ if(photoImg){
+  const usable=Math.max(0,footerTop-answerBottom-25);
+  const maxH=Math.min(imgHeight||usable,usable);
+  if(maxH>40){
+   const ratio=photoImg.naturalWidth/photoImg.naturalHeight;
+   const w=Math.min(width,maxH*ratio),h=Math.min(maxH,width/ratio);
+   const photoX=left+(width-w)/2,photoY=answerBottom+20;
+   ctx.fillStyle='#fff';ctx.fillRect(photoX-5,photoY-5,w+10,h+10);
+   ctx.strokeStyle=pdfRgba(accent,.5);ctx.lineWidth=3;ctx.strokeRect(photoX-5,photoY-5,w+10,h+10);
+   ctx.drawImage(photoImg,photoX,photoY,w,h);
+  }
+ }
+ ctx.fillStyle=tint;ctx.fillRect(54,canvas.height-89,canvas.width-108,49);
+ ctx.fillStyle=accent;ctx.font='700 20px Cairo, Tahoma, Arial, sans-serif';
+ ctx.fillText('دفترك الشخصي • '+BOOK[book].title,right,canvas.height-74);
+ ctx.textAlign='left';ctx.direction='ltr';ctx.fillText(`${position} / ${total}`,left,canvas.height-74);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.83));
+ if(!blob)throw new Error('canvas');
+ return new Uint8Array(await blob.arrayBuffer());
+}
+function createImageOnlyPDF(images,width=PDF_CANVAS_W,height=PDF_CANVAS_H){
+ const encoder=new TextEncoder(),chunks=[],offsets=[0];let offset=0;
+ function push(chunk){const u=typeof chunk==='string'?encoder.encode(chunk):chunk;chunks.push(u);offset+=u.byteLength}
+ function obj(id,content){offsets[id]=offset;push(`${id} 0 obj\n`);push(content);push(`\nendobj\n`)}
+ push('%PDF-1.4\n%----\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ const kids=images.map((_,i)=>`${5+3*i} 0 R`).join(' ');
+ obj(2,`<< /Type /Pages /Count ${images.length} /Kids [ ${kids} ] >>`);
+ images.forEach((image,i)=>{
+  const im=3+i*3,content=im+1,page=im+2;
+  offsets[im]=offset;push(`${im} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${image.length} >>\nstream\n`);push(image);push(`\nendstream\nendobj\n`);
+  const command=`q ${A4_PDF_W} 0 0 ${A4_PDF_H} 0 0 cm /Im0 Do Q\n`;
+  obj(content,`<< /Length ${command.length} >>\nstream\n${command}endstream`);
+  obj(page,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${A4_PDF_W} ${A4_PDF_H}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${content} 0 R >>`);
+ });
+ const xref=offset;push(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+ for(let i=1;i<offsets.length;i++)push(`${String(offsets[i]).padStart(10,'0')} 00000 n \n`);
+ push(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(chunks,{type:'application/pdf'});
+}
+async function downloadPersonalPDF(book){
+ if(pdfExportBusy)return;
+ const items=RECORDS[book].filter(it=>isDone(book,it.id)||hasWork(book,it.id));
+ const button=document.getElementById('download-personal-pdf'),statusEl=document.getElementById('personal-pdf-status');
+ if(!items.length)return;
+ pdfExportBusy=true;if(button)button.disabled=true;
+ try{
+  if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1400))]);
+  const images=[];
+  for(let i=0;i<items.length;i++){
+   if(statusEl)statusEl.textContent=`جارٍ تجهيز PDF: الصفحة ${ar(i+1)} من ${ar(items.length)}...`;
+   const it=items[i],w=progress.work[taskKey(book,it.id)]||{};
+   const photo=w.hasPhoto?await photoGet(book,it.id):'';
+   images.push(await renderPersonalPDFPage(book,it,w,photo,i+1,items.length));
+   if(i%2===0)await waitPaint();
+  }
+  const pdf=createImageOnlyPDF(images),name='Personal-Notebook-'+book+'.pdf';
+  const url=URL.createObjectURL(pdf),a=document.createElement('a');a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  if(statusEl)statusEl.textContent='✓ تم تجهيز ملف PDF بالألوان المناسبة للدفتر، صفحة لكل مطلب. إذا ظهر عارض PDF على iPhone، استخدم «مشاركة ← حفظ في الملفات».';
+ }catch(e){console.error('PDF export failed',e);if(statusEl)statusEl.textContent='تعذّر تنزيل PDF. جرّب زر «طباعة / حفظ PDF» البديل.';}
+ finally{pdfExportBusy=false;if(button)button.disabled=false}
+}
+
 const PDF_ACCENTS={red:'#a43d4b',green:'#27794c',yellow:'#9a7613'};
+const PDF_TINTS={red:'#fff0f2',green:'#eef8f0',yellow:'#fff8df'};
 let pdfExportBusy=false;
 function pdfExportCleanup(){
  const previous=document.getElementById('pdf-export-root');if(previous)previous.remove();
@@ -4622,8 +4777,8 @@ async function exportPersonalPDF(book){
    let photo='';if(w.hasPhoto)photo=await photoGet(book,it.id);
    imageData.push({it,w,photo});
   }
-  root.innerHTML=imageData.map(({it,w,photo},index)=>`<section class="pdf-sheet" style="--pdf-accent:${accent}">
-    <div class="pdf-top"><div class="pdf-top-brand">⚜ S6-Books</div><div class="pdf-top-title">${escapeHTML(BOOK[book].title)}<div>دفترك الشخصي</div></div></div>
+  root.innerHTML=imageData.map(({it,w,photo},index)=>`<section class="pdf-sheet" style="--pdf-accent:${accent};--pdf-tint:${PDF_TINTS[book]}">
+    <div class="pdf-top"><div class="pdf-top-title">${escapeHTML(BOOK[book].title)}<div style="font-size:11pt;font-weight:700">دفترك الشخصي</div></div></div>
     <div class="pdf-detail"><div class="pdf-fit">
      <div class="pdf-kicker">${escapeHTML(groupName(book,it))} · المطلب رقم ${ar(it.number)}</div>
      <h2 class="pdf-req">${escapeHTML(it.name)}</h2>
@@ -4650,7 +4805,7 @@ async function exportPersonalPDF(book){
    }
   }
   window.s6PreviousPrintTitle=document.title;
-  document.title='S6-Books-'+book+'-Personal-Notebook';
+  document.title='Personal-Notebook-'+book;
   if(info)info.textContent='اختَر «Save as PDF / حفظ بصيغة PDF» ثم «حفظ». كل مطلب في صفحة مستقلة.';
   window.addEventListener('afterprint',pdfExportCleanup,{once:true});
   window.print();
@@ -4660,6 +4815,37 @@ async function exportPersonalPDF(book){
   pdfExportCleanup();
   if(info)info.textContent='تعذّر تجهيز PDF. حاول مرة أخرى أو جرّب متصفح Chrome.';
  }finally{if(btn)btn.disabled=false;}
+}
+
+// Remember where a requirement was opened, including the red book filters.
+const matlabOrigins=new Map();
+let pendingMatlabReturn=null;
+function originKey(book,id){return 's6-matlab-origin:'+book+':'+id}
+function getMatlabOrigin(book,id){
+ const key=originKey(book,id);if(matlabOrigins.has(key))return matlabOrigins.get(key);
+ try{const raw=sessionStorage.getItem(key);if(raw){const ctx=JSON.parse(raw);if(ctx&&typeof ctx.hash==='string'&&ctx.hash.startsWith('#'))return ctx}}catch{}
+ return null;
+}
+app.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#solve/"]');if(!a)return;
+ const parts=decodeURIComponent(a.getAttribute('href').slice(1)).split('/');
+ const [,book,...idParts]=parts,id=idParts.join('/');if(!BOOK[book]||!id)return;
+ const sourceHash=location.hash||'#home';
+ if(sourceHash.startsWith('#solve/'))return;
+ const ctx={hash:sourceHash,y:window.scrollY,book,id,redFilters:sourceHash==='#red'?{...(window.redFilters||{})}:null};
+ const key=originKey(book,id);matlabOrigins.set(key,ctx);
+ try{sessionStorage.setItem(key,JSON.stringify(ctx))}catch{}
+});
+function restoreOriginalMatlab(){
+ const ctx=pendingMatlabReturn;if(!ctx||location.hash!==ctx.hash)return;
+ pendingMatlabReturn=null;
+ if(ctx.hash==='#red'&&ctx.redFilters)window.redFilters={...ctx.redFilters};
+ // The list is rebuilt by route(), so find the original row in the NEW DOM.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const row=document.getElementById('matlab-'+ctx.book+'-'+ctx.id);
+  if(row){row.scrollIntoView({block:'center',behavior:'instant'});row.classList.add('matlab-return-highlight');setTimeout(()=>row.classList.remove('matlab-return-highlight'),1800)}
+  else window.scrollTo(0,Number.isFinite(ctx.y)?ctx.y:0);
+ }));
 }
 function route(){
  const h=hashParts();const book=h[1];
@@ -4673,7 +4859,10 @@ function route(){
  home();
 }
 app.addEventListener('change',e=>{const el=e.target;if(!el.matches('[data-check-book]'))return;setDone(el.dataset.checkBook,el.dataset.checkId,el.checked,true)});
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{
+ const ctx=pendingMatlabReturn;if(ctx?.hash==='#red'&&ctx.redFilters)window.redFilters={...ctx.redFilters};
+ route();restoreOriginalMatlab();
+});
 
 // Image attachments are kept in browser IndexedDB and, for cloud users,
 // separately in private per-account Netlify Blobs entries.

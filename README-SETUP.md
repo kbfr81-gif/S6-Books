@@ -60,3 +60,15 @@ This is a small scouting-progress prototype, not a full hardened identity provid
 Image uploads are resized in the browser to fit a per-image size limit before cloud upload; if a photo upload fails, it may still be stored locally and will not appear on another device. Check the status after uploading.
 
 `@netlify/blobs` is pinned in `package.json`, with a `@netlify/otel` version override and Node 22 for the earlier Netlify dependency issue. Actual Netlify behavior depends on the live build environment; inspect deploy logs if a new deploy fails.
+
+
+## PDF mobile export and return-to-requirement navigation
+
+- From any of the three books, open `دفترك الشخصي` and select `تحميل PDF مباشرة`. This saves a real, single-file A4 PDF on phones or computers. Each solved requirement uses its own A4 page, keeping the original PDF number, solution, and available photo. The PDF uses the selected book's red, green, or yellow theme. It does **not** display the S6 watermark.
+- `طباعة / حفظ PDF` remains available as a fallback if a browser blocks direct downloads. Choose Save as PDF in the print dialog and enable background graphics where available.
+- The export runs on the scout's device: it does not upload their answers/photos to an external PDF service. Large personal notebooks may take more time or memory on older phones.
+- On a requirement solution page, `العودة إلى المطلب في مكانه` returns to the list/filter and highlights the exact item opened.
+
+### Publishing updates
+
+Replace the existing GitHub project's files with the extracted folders/files from this ZIP and commit to main. Netlify normally deploys it without resetting the project.
