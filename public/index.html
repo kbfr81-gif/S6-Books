@@ -43,6 +43,34 @@ textarea{resize:vertical;width:100%;line-height:1.9}input[type=checkbox]{accent-
 footer{text-align:center;border-top:1px solid var(--border);background:#fff;padding:23px 16px;color:var(--muted);font-size:12px}
 @media(max-width:760px){nav{justify-content:center}.navlinks{width:100%;justify-content:center}.books-grid,.stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{padding:23px 19px}.heading .symbol{font-size:41px}}
 @media(max-width:520px){.books-grid,.stage-grid{grid-template-columns:1fr}.task-card{grid-template-columns:24px minmax(0,1fr);gap:10px}.task-card>.number-out{display:none}.panel{padding:17px}.heading{padding:19px 16px}.heading .symbol{display:none}.hero{padding-top:40px}.navlinks a{padding:8px 10px}.btn{padding:10px 13px}}
+
+/* Printable, one-A4-sheet-per-requirement export for personal notebooks.
+   Native browser PDF printing preserves Arabic shaping and embedded answer images. */
+#pdf-export-root{position:absolute;left:-100000px;top:0;width:210mm;visibility:hidden;pointer-events:none;background:white;color:#24303b;font-family:Cairo,Tahoma,Arial,sans-serif;direction:rtl}
+.pdf-sheet{width:210mm;height:296mm;padding:15mm 16mm 12mm;box-sizing:border-box;background:white;color:#24303b;display:flex;flex-direction:column;gap:7mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
+.pdf-sheet:last-child{break-after:auto;page-break-after:auto}
+.pdf-top{display:flex;align-items:center;justify-content:space-between;gap:10mm;border-bottom:1.2mm solid var(--pdf-accent);padding-bottom:5mm;flex:none}
+.pdf-top-brand{color:var(--pdf-accent);font-weight:900;font-size:17pt;direction:ltr}
+.pdf-top-title{text-align:left;font-size:11pt;font-weight:900;color:#26313b}
+.pdf-detail{flex:1;min-height:0;overflow:hidden}
+.pdf-fit{width:100%;transform-origin:top right}
+.pdf-kicker{color:var(--pdf-accent);font-weight:900;font-size:11pt;margin-bottom:3mm}
+.pdf-req{font-size:13pt;line-height:1.85;overflow-wrap:anywhere;margin:0 0 5mm;font-weight:700}
+.pdf-info{font-size:9pt;color:#66717e;margin-bottom:6mm}
+.pdf-line{height:1px;background:#d7dce2;margin:5mm 0}
+.pdf-label{font-size:11pt;color:var(--pdf-accent);font-weight:900;margin-bottom:3mm}
+.pdf-answer{font-size:11pt;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;margin:0 0 5mm}
+.pdf-no-answer{font-size:10pt;color:#8a929b}
+.pdf-photo{width:auto;max-width:100%;height:auto;max-height:121mm;object-fit:contain;display:block;margin:4mm auto 0;border:1px solid #d8dce3;border-radius:3mm}
+.pdf-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dfe2e5;padding-top:3mm;font-size:8pt;color:#66717e;flex:none}
+@media print {
+ @page {size:A4 portrait;margin:0}
+ html,body{margin:0!important;padding:0!important;min-height:0!important;background:white!important;color:#24303b!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body>*:not(#pdf-export-root){display:none!important}
+ #pdf-export-root{display:block!important;position:static!important;left:auto!important;top:auto!important;visibility:visible!important;pointer-events:auto!important;width:210mm!important;margin:0!important}
+ .pdf-sheet{box-shadow:none!important}
+}
+
 </style></head>
 <body data-book="neutral">
 <header><nav class="container"><a class="brand" href="#home"><span class="mark">⚜</span><span>S6-Books<small>الدفاتر الكشفية · فوج صيدا السادس</small></span></a><div class="navlinks"><a href="#books">الدفاتر</a><a href="#home">الرئيسية</a><a href="#account">حسابي</a></div></nav></header>
@@ -4563,8 +4591,75 @@ function personal(book){
   const w=progress.work[taskKey(book,it.id)]||{};
   return `<article class="personal-card"><div class="personal-head"><span class="badge">${escapeHTML(groupName(book,it))} · المطلب ${ar(it.number)}</span><span class="badge">${isDone(book,it.id)?'✓ أنجزته':'✎ قيد الحل'}</span></div><h3>${escapeHTML(it.name)}</h3>${w.answer?.trim()?'<blockquote>'+escapeHTML(w.answer)+'</blockquote>':'<p class="small">لم تُضف إجابة مكتوبة.</p>'}${w.hasPhoto?`<div class="photo-entry" data-photo-book="${book}" data-photo-id="${escapeHTML(it.id)}"><p class="small">جارٍ تحميل الصورة...</p></div>`:''}<div class="editor-actions"><a class="btn ghost" href="#solve/${book}/${it.id}">فتح حلك وتعديله ←</a><span class="small">صفحة PDF: ${ar(it.page)}</span></div></article>`;
  }).join('');
- setScreen(book,`<a class="crumb" href="#${book}">→ الرجوع إلى الدفتر</a>${heading(book,'دفترك الشخصي','جميع الحلول والمطالب التي أنجزتها، بترتيب ظهورها في PDF')}${bookTab(book,'personal')}<div class="panel"><div class="progress-row"><span>مطالب أنجزتها أو أضفت لها حلاً</span><span>${ar(items.length)}</span></div><p class="small" style="margin-top:9px">تظهر إجاباتك والصور التي أرفقتها، مرتبةً بحسب ترتيب المطالب في الكتاب الأصلي.</p></div><div class="personal-list">${rows||'<div class="empty"><h2>دفترك الشخصي فارغ حالياً</h2><p>اضغط على أي مطلب، اكتب «حلك» أو أرفق صورة، ثم احفظه. ستظهر إجابتك هنا.</p><a class="btn" href="#'+book+'">عرض المطالب ←</a></div>'}</div>`);
+ setScreen(book,`<a class="crumb" href="#${book}">→ الرجوع إلى الدفتر</a>${heading(book,'دفترك الشخصي','جميع الحلول والمطالب التي أنجزتها، بترتيب ظهورها في PDF')}${bookTab(book,'personal')}<div class="panel"><div class="progress-row"><span>مطالب أنجزتها أو أضفت لها حلاً</span><span>${ar(items.length)}</span></div><p class="small" style="margin-top:9px">تظهر إجاباتك والصور التي أرفقتها، مرتبةً بحسب ترتيب المطالب في الكتاب الأصلي.</p><div class="editor-actions"><button class="btn primary" type="button" id="export-personal-pdf" ${items.length?'':'disabled'}>📄 تصدير PDF — كل مطلب في صفحة</button><span id="personal-pdf-status" class="small" role="status">اختر «حفظ بصيغة PDF» من نافذة الطباعة. يتم تضمين حلك وصورك.</span></div></div><div class="personal-list">${rows||'<div class="empty"><h2>دفترك الشخصي فارغ حالياً</h2><p>اضغط على أي مطلب، اكتب «حلك» أو أرفق صورة، ثم احفظه. ستظهر إجابتك هنا.</p><a class="btn" href="#'+book+'">عرض المطالب ←</a></div>'}</div>`);
  for(const el of app.querySelectorAll('.photo-entry'))displayPhoto(el.dataset.photoBook,el.dataset.photoId,el);
+ const exportButton=document.getElementById('export-personal-pdf');
+ if(exportButton)exportButton.addEventListener('click',()=>exportPersonalPDF(book));
+}
+const PDF_ACCENTS={red:'#a43d4b',green:'#27794c',yellow:'#9a7613'};
+let pdfExportBusy=false;
+function pdfExportCleanup(){
+ const previous=document.getElementById('pdf-export-root');if(previous)previous.remove();
+ if(window.s6PreviousPrintTitle!==undefined){document.title=window.s6PreviousPrintTitle;delete window.s6PreviousPrintTitle}
+ pdfExportBusy=false;
+}
+async function exportPersonalPDF(book){
+ if(pdfExportBusy)return;
+ const items=RECORDS[book].filter(it=>isDone(book,it.id)||hasWork(book,it.id));
+ const btn=document.getElementById('export-personal-pdf');
+ const info=document.getElementById('personal-pdf-status');
+ if(!items.length){if(info)info.textContent='دفترك الشخصي فارغ؛ أنجز مطلباً أولاً.';return}
+ pdfExportBusy=true;
+ if(btn)btn.disabled=true;
+ if(info)info.textContent='جارٍ تحضير صفحات PDF والصور...';
+ const accent=PDF_ACCENTS[book];
+ try{
+  const root=document.createElement('div');root.id='pdf-export-root';root.setAttribute('dir','rtl');
+  const imageData=[];
+  // Preserve the same PDF order as the visible personal notebook and embed all saved photos.
+  for(const it of items){
+   const w=progress.work[taskKey(book,it.id)]||{};
+   let photo='';if(w.hasPhoto)photo=await photoGet(book,it.id);
+   imageData.push({it,w,photo});
+  }
+  root.innerHTML=imageData.map(({it,w,photo},index)=>`<section class="pdf-sheet" style="--pdf-accent:${accent}">
+    <div class="pdf-top"><div class="pdf-top-brand">⚜ S6-Books</div><div class="pdf-top-title">${escapeHTML(BOOK[book].title)}<div>دفترك الشخصي</div></div></div>
+    <div class="pdf-detail"><div class="pdf-fit">
+     <div class="pdf-kicker">${escapeHTML(groupName(book,it))} · المطلب رقم ${ar(it.number)}</div>
+     <h2 class="pdf-req">${escapeHTML(it.name)}</h2>
+     <div class="pdf-info">صفحة المصدر: ${ar(it.page)} ${it.weight!=null?' · التثقيل: '+ar(it.weight):''} ${it.mandatory?' · ⚜ إجباري':''} · ${isDone(book,it.id)?'✓ مكتمل':'قيد الحل'}</div>
+     <div class="pdf-line"></div><div class="pdf-label">حلك</div>
+     ${w.answer?.trim()?`<div class="pdf-answer">${escapeHTML(w.answer)}</div>`:'<div class="pdf-no-answer">لا يوجد حل مكتوب لهذا المطلب.</div>'}
+     ${photo?`<img class="pdf-photo" alt="صورة حل المطلب ${escapeHTML(it.number)}" data-pdf-index="${index}">`:w.hasPhoto?'<div class="pdf-no-answer">الصورة المحفوظة غير متاحة على هذا الجهاز.</div>':''}
+    </div></div>
+    <div class="pdf-footer"><span>الدفتر الشخصي · ${escapeHTML(BOOK[book].title)}</span><span>${ar(index+1)} / ${ar(items.length)}</span></div>
+   </section>`).join('');
+  document.body.appendChild(root);
+  for(const img of root.querySelectorAll('img[data-pdf-index]')){
+   const d=imageData[Number(img.dataset.pdfIndex)]?.photo;
+   if(typeof d==='string'&&d.startsWith('data:image/'))img.src=d;
+  }
+  await Promise.all([...root.querySelectorAll('img')].map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve})));
+  if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1500))]);
+  // Fit each full requirement/answer/photo into its ONE allotted A4 page.
+  for(const sheet of root.querySelectorAll('.pdf-sheet')){
+   const frame=sheet.querySelector('.pdf-detail'),inner=sheet.querySelector('.pdf-fit');
+   for(let scale=1;scale>=.28;scale-=.04){
+    inner.style.zoom=scale.toFixed(2);
+    if(inner.getBoundingClientRect().height<=frame.getBoundingClientRect().height-2)break;
+   }
+  }
+  window.s6PreviousPrintTitle=document.title;
+  document.title='S6-Books-'+book+'-Personal-Notebook';
+  if(info)info.textContent='اختَر «Save as PDF / حفظ بصيغة PDF» ثم «حفظ». كل مطلب في صفحة مستقلة.';
+  window.addEventListener('afterprint',pdfExportCleanup,{once:true});
+  window.print();
+  // Some browsers don't dispatch afterprint on cancellation; do not leave invisible pages forever.
+  setTimeout(()=>{if(document.getElementById('pdf-export-root'))pdfExportCleanup()},300000);
+ }catch(err){
+  pdfExportCleanup();
+  if(info)info.textContent='تعذّر تجهيز PDF. حاول مرة أخرى أو جرّب متصفح Chrome.';
+ }finally{if(btn)btn.disabled=false;}
 }
 function route(){
  const h=hashParts();const book=h[1];

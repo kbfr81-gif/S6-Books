@@ -16,6 +16,14 @@ The homepage is grey and white; the book pages are green/white, yellow/white or 
 4. Write your answer, upload a picture (if you wish), and click **حفظ حلك**. Text is also autosaved after typing stops; photo uploads are resized.
 5. Select **دفترك الشخصي** inside that book to see answered and completed requirements, with text and photos, in the same order as the original PDF.
 
+## Export your personal notebook to PDF (one requirement per page)
+
+1. Open the **red, green or yellow** book and select **دفترك الشخصي**.
+2. Click **📄 تصدير PDF — كل مطلب في صفحة**.
+3. When the browser printing window appears, choose **Save as PDF / حفظ بصيغة PDF**, select A4 paper if offered, and save the file.
+
+The browser produces **one A4 page per requirement**, in original PDF order, preserving each number, section, requirement text, written **حلك**, completion state, weighting (red book) and available attached image. The PDF is generated locally using the browser's print-to-PDF capability (no server upload or library required). Very long answers are automatically scaled down to keep each requirement on one sheet. Pictures that have not synced to the current device cannot be included. An empty personal notebook has its export button disabled.
+
 Each book has its own personal notebook. An answer alone is enough to show a task there; ticking the checkbox marks it complete. Files/images are private progress data: do not upload identifying photos or sensitive information.
 
 ## Deploy via GitHub → Netlify
